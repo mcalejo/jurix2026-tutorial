@@ -36,17 +36,22 @@ By showing how different rule languages can be translated into a common controll
 3. How a controlled natural language can serve as a common language between different rule languages.
 4. To run the examples yourself, with open tools in your browser.
 
-## Programme
+## Preliminary Programme...
 
 | Topic |
 |---|
-**Rule languages.** Two kinds of rules: rules that state beliefs, written as logic programs, and rules that produce behaviour, written as reactive rules (or integrity constraints).
-**Controlled natural language and Logical English.** Templates and sentences; facts, rules and questions; scenarios that include the answers they expect, and so serve as tests; explanations of why an answer holds and why an answer does not hold; citations of the source text; conditional answers.
-**Logic Production Systems.** Events, fluents (facts that change over time), causal laws, constraints, and the timeline. 
-**A tour of  sixteen rule languages, in  five families**, live. *Legal and academic formalisms:* LegalRuleML, s(CASP) and Prolog, Blawx, Epilog, L4. *Rules as Code for statutes, taxes and benefits:* Axiom RuleSpec, PolicyEngine and OpenFisca, Catala. *Decision management and business rules:* Drools rule files and their decision tables, Oracle Intelligent Advisor. *Industry configurations and financial regulation:* Socotra, Oracle Insurance Policy Administration, and Rune, the language of the derivatives industry's Digital Regulatory Reporting rules. *Ledgers and contracts:* Solidity, Daml, Bitcoin Miniscript. For each language: an example in the language and a translation of the example into LE, together with documentation about how the translation was checked.
-**Writing rules from ordinary language.** Drafting LE and LPS from English or French text with a language model assistant: a three step procedure during which the language model proposes, the engine checks, and the scenarios decide. Variants of LE in four other natural languages, French, Potuguese, Spanish and Italian.
-**Hands-on.**  During which attendees open a LegalRuleML file and a Drools rule file in the browser editor, run the translation, ask *why* and *why not*, and change a rule until a scenario fails.
-**Limitations**, what does not translate, open questions, and discussion.
+|**Rule languages.** Two kinds of rules: rules that state beliefs, written as logic programs, and rules that produce behaviour, written as reactive rules (or integrity constraints).|
+|**Controlled natural language and Logical English.** Templates and sentences; facts, rules and questions; scenarios that include the answers they expect, and so serve as tests; explanations of why an answer holds and why an answer does not hold; citations of the source text; conditional answers.|
+|**Logic Production Systems.** Events, fluents (facts that change over time), causal laws, constraints, and the timeline. |
+|**A tour of  sixteen rule languages, in  five families**, live. *Legal and academic formalisms:* LegalRuleML, s(CASP) and Prolog, Blawx, Epilog, L4. *Rules as Code for statutes, taxes and benefits:* Axiom RuleSpec, PolicyEngine and OpenFisca, Catala. *Decision management and business rules:* Drools rule files and their decision tables, Oracle Intelligent Advisor. *Industry configurations and financial regulation:* Socotra, Oracle Insurance Policy Administration, and Rune, the language of the derivatives industry's Digital Regulatory Reporting rules. *Ledgers and contracts:* Solidity, Daml, Bitcoin Miniscript. For each language: an example in the language and a translation of the example into LE, together with documentation about how the translation was checked.|
+|**Writing rules from ordinary language.** Drafting LE and LPS from English or French text with a language model assistant: a three step procedure during which the language model proposes, the engine checks, and the scenarios decide. Variants of LE in four other natural languages, French, Portuguese, Spanish and Italian.|
+|**Hands-on.**  During which attendees open a LegalRuleML file and a Drools rule file in the browser editor, run the translation, ask *why* and *why not*, and change a rule until a scenario fails.|
+|**Limitations**, what does not translate, open questions, and discussion.|
+
+## ...and the Actual Programme:
+
+* Bob Kowalski [slides](Bob/LEandLPS.pptx) ; handcrafted
+* Miguel Calejo [slides](Miguel/slides.html) ; with Claude Code
 
 ## Who should attend
 
