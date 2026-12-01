@@ -1,9 +1,9 @@
 # Demo of the tour: a twin, live
 
-*Slide "Demo · A twin, live" · about 4 minutes, at 0:11 · Status: draft, 10 November 2026, not yet rehearsed*
+*Slide "Demo · A twin, live" · 3 minutes, at 0:40 of the tutorial clock · Status: revised 1 December 2026, not yet rehearsed*
 
-The demo is also exercises 1 and 2 of the hands-on. The room sees each step
-once, and then does it.
+The LE2 half is exercise 1 of the hands-on, and the LPS2 half is exercise 3
+(the optional one). The room sees each step once, and then does it: go fast.
 
 ## Before
 
@@ -31,7 +31,10 @@ once, and then does it.
    working memory; the twin changes the world." **Run**. On the
    **Timeline**: fires start at cycle 11, at cycle 12 the sprinklers turn on
    and the alarm goes on, at cycle 22 they turn off.
-6. Right-click the event "an alarm goes on": the rule that made it happen.
+6. Only if the clock allows (it usually will not): right-click the event
+   "an alarm goes on" for the rule that made it happen, or open the new
+   **Comics** pane, which tells the same run as a comic strip. Check before
+   the day that the public LPS2 has the Comics pane (added 25 November).
 
 ## If the network fails
 
@@ -45,3 +48,10 @@ Take the screenshots of each step before the day, into `demos/shots/`
   LogicalEnglish2; its tests pass (10 November 2026).
 - The cycles of the fire alarm are those of the README of
   `examples/migration/drools/` in LPS2.
+- 1 December 2026: both example paths still exist in LE2 and LPS2; the LE2
+  twin's tests still pass; LPS2's menu item is still *View ▸ The original
+  this was converted from*. Not checked again: the cycles on the public
+  server.
+- Robert's part already shows both editors (the underground notice in LE2 and
+  in LPS2). Do not explain the editors again: only what is new, the twin, the
+  original beside it, and its scenarios.

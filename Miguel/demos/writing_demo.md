@@ -1,9 +1,15 @@
 # Demo of part 2: from a regulation to a tested program
 
-*Slide "Demo · From a regulation to a tested program" · about 6 minutes, at 0:18 · Status: draft, 10 November 2026, not yet rehearsed*
+*Slide "Demo · From a regulation to a tested program" · 4 minutes, at 0:44 of the tutorial clock · Status: revised 1 December 2026, not yet rehearsed*
 
 The point of the demo: the model proposes, the verifier checks, the
-scenarios decide. The answers never come from the model.
+scenarios decide. The answers never come from the model. Robert's last slide
+claims that language models can help to write LE: this demo shows how,
+without trusting the model.
+
+Four minutes in all: about 2 for steps 1 and 2 (the model works while you
+talk), 1 for steps 3 and 4, 30 seconds for step 5. Step 5 is not live: it uses
+the French draft saved at the rehearsal.
 
 ## Before
 
@@ -47,9 +53,11 @@ before the day.
    ask the room who is right, the rule or the scenario.
 4. Edit a scenario: a flight of 1 500 km, then 1 501 km. The answer changes
    from 250 to 400 euros. "Or less" is `<=`; the boundary is a test.
-5. French: paste the French text below, and ask: *Écris ces règles en
-   Français Logique, avec les mêmes scénarios.* Show the first sentence of
-   the result: `la langue cible est : prolog.` Run the tests.
+5. French, not live: open `demos/eu261_drafted_fr.le`, drafted at the
+   rehearsal from the French text below with the request *Écris ces règles en
+   Français Logique, avec les mêmes scénarios.* Show the first sentence,
+   `la langue cible est: prolog.`, and run the tests. If someone asks about
+   German: Logisches Deutsch exists too (`de/staatsangehoerigkeit`).
 
 ## The text (French)
 
