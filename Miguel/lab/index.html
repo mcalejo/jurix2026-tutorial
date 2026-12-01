@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JURIX 2026 Lab</title>
-<meta name="description" content="The hands-on exercises of the Logical English tutorial at JURIX 2026: a LegalRuleML twin, a Drools twin, and a rule to break.">
+<meta name="description" content="The hands-on exercises of the Logical English tutorial at JURIX 2026: a LegalRuleML twin, a rule to break, and a Drools twin.">
 <style>
 :root {
     --navy: #233e73;
@@ -81,7 +81,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 12px;
 <header>
     <span class="brand">LOGICAL CONTRACTS</span>
     <h1>Hands-on: rules from other languages, in Logical English</h1>
-    <p class="sub">JURIX 2026 tutorial · Toulouse · 8 December 2026 · 20 minutes</p>
+    <p class="sub">JURIX 2026 tutorial · Toulouse · 8 December 2026 · 15 minutes</p>
 </header>
 
 <p>You need a laptop with a web browser. You do not install anything. If you have
@@ -89,8 +89,8 @@ no laptop, work with your neighbour. Raise your hand at any time: we walk around
 
 <nav class="toc" aria-label="Exercises">
     <a href="#ex1">1 · LegalRuleML</a>
-    <a href="#ex2">2 · Drools</a>
-    <a href="#ex3">3 · Break a rule</a>
+    <a href="#ex2">2 · Break a rule</a>
+    <a href="#ex3">3 · Drools, if you have time</a>
     <a href="#more">More</a>
     <a href="#words">Words</a>
 </nav>
@@ -137,7 +137,42 @@ credit licence.</p>
 </ul>
 </details>
 
-<h2 id="ex2">2 · A Drools twin <span class="time">6 minutes</span></h2>
+<h2 id="ex2">2 · Break a rule <span class="time">8 minutes</span></h2>
+
+<p>Stay in the LegalRuleML twin of exercise 1. You change a rule, and the
+scenarios tell you what you changed.</p>
+
+<ol>
+    <li>Find rule <code>ps1</code>. Delete its last condition:
+<pre><code>rule ps1:
+a party is forbidden that the party engages in a credit activity if
+    the party is a person
+    and it is not the case that the party holds a credit licence.</code></pre>
+        The rule must now end with <code>the party is a person.</code> (with a full stop).</li>
+    <li>Select <strong>Misc ▸ Run the Program's Tests…</strong>.</li>
+    <li>Which scenarios fail? For each failure, read the expected answer and the actual answer.</li>
+    <li>Ask the question <code>permissions</code> in the scenario <code>licensed_trader</code>.
+        Then ask <code>prohibitions</code>. What is strange?</li>
+    <li>Put the condition back. Run the tests again: all of them must pass.</li>
+</ol>
+
+<details>
+<summary>Answers</summary>
+<ul>
+    <li>Step 3: five tests fail, all in the scenario <code>licensed_trader</code>. Bob is
+        now forbidden to engage in a credit activity, so he violates the prohibition, he
+        must pay the penalties, and he is in breach. The other three scenarios still pass:
+        nobody in them holds a licence, so the deleted condition was true for each of them.</li>
+    <li>Step 4: Bob is permitted (rule <code>ps2</code>) <em>and</em> forbidden (the changed
+        rule <code>ps1</code>) to engage in a credit activity. Two rules are in conflict.
+        LegalRuleML can say which rule wins (defeasible rules, with an order between
+        them). The original text avoids the conflict with the exception in section 29(2).</li>
+    <li>The lesson: a scenario with its expected answers is a test. A small change to a rule
+        shows at once where its answers change.</li>
+</ul>
+</details>
+
+<h2 id="ex3">3 · A Drools twin <span class="time">if you have time</span></h2>
 
 <p>Drools is a rule engine for Java. Its rules change a <em>working memory</em>, a
 store of facts. In the twin, the facts are states of the world, and each change is an
@@ -173,41 +208,6 @@ Logical English for events and actions in time.</p>
 </ul>
 </details>
 
-<h2 id="ex3">3 · Break a rule <span class="time">8 minutes</span></h2>
-
-<p>Go back to the LegalRuleML twin of exercise 1. You change a rule, and the
-scenarios tell you what you changed.</p>
-
-<ol>
-    <li>Find rule <code>ps1</code>. Delete its last condition:
-<pre><code>rule ps1:
-a party is forbidden that the party engages in a credit activity if
-    the party is a person
-    and it is not the case that the party holds a credit licence.</code></pre>
-        The rule must now end with <code>the party is a person.</code> (with a full stop).</li>
-    <li>Select <strong>Misc ▸ Run the Program's Tests…</strong>.</li>
-    <li>Which scenarios fail? For each failure, read the expected answer and the actual answer.</li>
-    <li>Ask the question <code>permissions</code> in the scenario <code>licensed_trader</code>.
-        Then ask <code>prohibitions</code>. What is strange?</li>
-    <li>Put the condition back. Run the tests again: all of them must pass.</li>
-</ol>
-
-<details>
-<summary>Answers</summary>
-<ul>
-    <li>Step 3: five tests fail, all in the scenario <code>licensed_trader</code>. Bob is
-        now forbidden to engage in a credit activity, so he violates the prohibition, he
-        must pay the penalties, and he is in breach. The other three scenarios still pass:
-        nobody in them holds a licence, so the deleted condition was true for each of them.</li>
-    <li>Step 4: Bob is permitted (rule <code>ps2</code>) <em>and</em> forbidden (the changed
-        rule <code>ps1</code>) to engage in a credit activity. Two rules are in conflict.
-        LegalRuleML can say which rule wins (defeasible rules, with an order between
-        them). The original text avoids the conflict with the exception in section 29(2).</li>
-    <li>The lesson: a scenario with its expected answers is a test. A small change to a rule
-        shows at once where its answers change.</li>
-</ul>
-</details>
-
 <h2 id="more">More, if you finish early</h2>
 
 <ul>
@@ -216,15 +216,22 @@ a party is forbidden that the party engages in a credit activity if
         or the
         <a href="https://raw.githubusercontent.com/LogicalContractsOrg/lps2/main/examples/migration/drools/discount/sources/discount.drl">Drools discount rules</a>.
         In the LE editor, select <strong>File ▸ Open…</strong> and open the file. The
-        translator writes the twin. <span class="muted">This needs the workshop account:
-        ask us for it.</span></li>
+        translator writes the twin. <span class="muted">The translators are free, but the
+        editor first asks you to sign in, with Google or GitHub. The translators are open
+        source: the folder <code>migration/</code> of
+        <a href="https://github.com/LogicalContractsOrg/LogicalEnglish2/tree/main/migration">LogicalEnglish2</a>.</span></li>
     <li><strong>Other twins.</strong> In the LE editor, select <strong>File ▸ Open example
         from server…</strong> and look in the folder <code>migration</code>: Blawx, Catala,
-        DMN, Epilog, L4, Bitcoin Miniscript, Axiom RuleSpec, s(CASP). Each folder has a
-        README with steps to try.</li>
-    <li><strong>Logical English in French.</strong> Open
-        <a href="https://le2.logicalcontracts.com/editor/index.html?example=fr/citoyennete" target="_blank" rel="noopener"><code>fr/citoyennete</code></a>.
-        Add a scenario, in French, for a child who is born in France. Run the query.
+        DMN, Epilog, L4, LOMO (descriptions of EU law), RUML (rulemaps of German law),
+        Bitcoin Miniscript, Axiom RuleSpec, s(CASP), and an Excel workbook. Each folder has a
+        README with steps to try. The
+        <a href="https://le2.logicalcontracts.com/docs/user/integrations/gallery" target="_blank" rel="noopener">Migration Gallery</a>
+        lists all twenty-one systems, with a link that opens each published twin.</li>
+    <li><strong>Logical English in French or German.</strong> Open
+        <a href="https://le2.logicalcontracts.com/editor/index.html?example=fr/citoyennete" target="_blank" rel="noopener"><code>fr/citoyennete</code></a>
+        or
+        <a href="https://le2.logicalcontracts.com/editor/index.html?example=de/staatsangehoerigkeit" target="_blank" rel="noopener"><code>de/staatsangehoerigkeit</code></a>.
+        Add a scenario for a child who is born in France or in Germany. Run the query.
         Also in Portuguese (<code>pt/cidadania</code>), Spanish (<code>es/ciudadania</code>)
         and Italian (<code>it/cittadinanza</code>).</li>
     <li><strong>Write a rule from text, with a language model.</strong> In the LE editor,

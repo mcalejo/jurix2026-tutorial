@@ -32,9 +32,9 @@ By showing how different rule languages can be translated into a common controll
 ## What you will learn
 
 1. To read and write Logical English, and Logical English for LPS.
-2. To recognise the main features of sixteen rule languages.
+2. To recognise the main features of the rule languages of the tour, twenty-one systems in five families.
 3. How a controlled natural language can serve as a common language between different rule languages.
-4. To run the examples yourself, with open tools in your browser.
+4. To run the examples yourself, with open tools in your browser, translators included.
 
 ## Preliminary Programme...
 
@@ -48,10 +48,25 @@ By showing how different rule languages can be translated into a common controll
 |**Hands-on.**  During which attendees open a LegalRuleML file and a Drools rule file in the browser editor, run the translation, ask *why* and *why not*, and change a rule until a scenario fails.|
 |**Limitations**, what does not translate, open questions, and discussion.|
 
-## ...and the Actual Programme:
+## ...and the Actual Programme
 
-* Bob Kowalski [slides](Bob/LEandLPS.pptx) ; handcrafted
-* Miguel Calejo [slides](Miguel/slides.html) ; with Claude Code
+| Time | Part | Who | Materials |
+|---|---|---|---|
+| 0:00 | **Logical English as a lingua franca for goals and beliefs.** Belief rules (logic programs) and goal rules (Logic Production Systems); the London Underground emergency notice in LE and in LPS, live; abductive logic programming and conditional answers; three kinds of goals | Robert Kowalski | [slides](Bob/LEandLPS.pptx) (handcrafted) |
+| 0:30 | **A tour of twenty-one rule systems, in five families**, with a live demonstration | Miguel Calejo | [slides](Miguel/slides.html) (with Claude Code) |
+| 0:43 | **Writing rules from ordinary language**, live; Logical English in six languages | Miguel Calejo | |
+| 0:50 | **Hands-on**, 15 minutes | both, in the room | [the lab page](Miguel/lab/index.html) |
+| 1:05 | **Limitations and open questions** | Miguel Calejo | |
+| 1:08 | **Discussion** | both | |
+| 1:20 | Ten minutes of slack | | |
+
+Since the proposal, the number of systems has grown from sixteen to twenty-one:
+LOMO (the Legal Obligation Metadata Ontology of the European institutions),
+RUML (rulemaps of German law), Excel workbooks and Ponens (policies on what an AI
+agent did) have joined, and DMN is now counted on its own. The translators
+have also become open source. The
+[Migration Gallery](https://le2.logicalcontracts.com/docs/user/integrations/gallery)
+lists every system, what its twins were checked against, and the result.
 
 ## Who should attend
 
@@ -65,9 +80,9 @@ Researchers in artificial intelligence and law, legal knowledge engineers, Rules
 
 - **Logical English**: the language, its inference engine, its explanations and a web editor. Open source under the Apache 2.0 licence, at [github.com/LogicalContractsOrg/LogicalEnglish2](https://github.com/LogicalContractsOrg/LogicalEnglish2), and free to use online at [le2.logicalcontracts.com](https://le2.logicalcontracts.com).
 - **Logic Production Systems**: events, fluents, causal laws and a timeline, with its own web editor. Open source under the Apache 2.0 licence, at [github.com/LogicalContractsOrg/lps2](https://github.com/LogicalContractsOrg/lps2), and free to use online at [lps2.logicalcontracts.com](https://lps2.logicalcontracts.com).
-- **The public examples**: the translated programs whose sources may be shared, from s(CASP) and Prolog, Blawx, LegalRuleML and Bitcoin Miniscript. Each comes with its original text, scenarios and expected answers. They are among the examples supplied with the two editors.
-- **The translators**: attendees can try the translations between LegalRuleML and Logical English, between s(CASP) or Prolog and Logical English, and from Blawx into Logical English online, during and after the session.
-- **Slides and exercise sheet**, with three short tasks and worked solutions: *to be published here before the session.*
+- **The public examples**: the translated programs whose sources may be shared, among them LegalRuleML, s(CASP) and Prolog, Blawx, Epilog, L4, LOMO, Axiom RuleSpec, Catala, RUML, DMN, Drools, Oracle Insurance Policy Administration, Ponens, Solidity, Daml and Bitcoin Miniscript. Each comes with its original text, scenarios and expected answers. They are among the examples supplied with the two editors. The twins of sources whose licence does not allow a changed copy to be published (OpenFisca and PolicyEngine, Oracle Intelligent Advisor projects, Socotra, the Digital Regulatory Reporting rules) are shown on the slides only.
+- **The translators**: open source since November 2026, under the Apache 2.0 licence, in the folder `migration/` of Logical English 2 (and in LPS2 for Solidity and Drools). On the two websites they are free for anyone who signs in with a Google or GitHub account: attendees can open a file of any of the twenty-one systems, during and after the session.
+- **Slides and exercise sheet**: [Robert Kowalski's slides](Bob/LEandLPS.pptx), [Miguel Calejo's slides](Miguel/slides.html), and [the lab page](Miguel/lab/index.html), with the exercises and their answers.
 
 ## Reading list
 
