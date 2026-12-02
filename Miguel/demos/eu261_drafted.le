@@ -1,0 +1,71 @@
+% Regulation (EC) No 261/2004, Article 7(1), drafted by the LE Assistant (model claude-haiku-4-5)
+% on 2 December 2026 from the English text and the request of writing_demo.md; not edited.
+% The fallback of the writing demo: its tests pass.
+the target language is: prolog.
+
+the templates are:
+    *a passenger* is entitled to compensation of *an amount* for *a flight*.
+    the distance of *a flight* is *a number* km.
+    *a flight* is intra-Community.
+
+the knowledge base eu261_article_7_1 includes:
+
+% (a) EUR 250 for flights of 1 500 kilometres or less
+a passenger is entitled to compensation of 250 for a flight
+    if the distance of the flight is a distance km
+    and the distance =< 1500.
+
+% (b) EUR 400 for intra-Community flights of more than 1 500 kilometres,
+%     and for all other flights between 1 500 and 3 500 kilometres
+a passenger is entitled to compensation of 400 for a flight
+    if the flight is intra-Community
+    and the distance of the flight is a distance km
+    and the distance > 1500.
+
+a passenger is entitled to compensation of 400 for a flight
+    if it is not the case that
+        the flight is intra-Community
+    and the distance of the flight is a distance km
+    and the distance > 1500
+    and the distance =< 3500.
+
+% (c) EUR 600 for all flights not falling under (a) or (b)
+% This applies only when distance > 3500 AND it is not an intra-Community flight
+% (since intra-Community flights > 1500 get 400 under rule (b))
+a passenger is entitled to compensation of 600 for a flight
+    if it is not the case that
+        the flight is intra-Community
+    and the distance of the flight is a distance km
+    and the distance > 3500.
+
+% Scenario (a): domestic flight of 1 500 km or less
+scenario band_a_short_flight is:
+    the distance of flight BA 123 is 1200 km.
+    one expects answers ["_ is entitled to compensation of 250 for flight BA 123"].
+
+% Scenario (b): intra-Community flight of more than 1 500 km (but not exceeding 3 500 km)
+scenario band_b_intra_community is:
+    the distance of flight RY 456 is 2000 km.
+    flight RY 456 is intra-Community.
+    one expects answers ["_ is entitled to compensation of 400 for flight RY 456"].
+
+% Scenario (b): non-intra-Community flight between 1 500 and 3 500 km
+scenario band_b_other_flight is:
+    the distance of flight AA 789 is 2500 km.
+    one expects answers ["_ is entitled to compensation of 400 for flight AA 789"].
+
+% Scenario (c): flight exceeding 3 500 km
+scenario band_c_long_flight is:
+    the distance of flight BA 999 is 4500 km.
+    one expects answers ["_ is entitled to compensation of 600 for flight BA 999"].
+
+% Scenario: intra-Community flight of 4 000 km
+% This is an intra-Community flight > 1 500 km, so rule (b) applies,
+% giving EUR 400 (not 600, because the flight is intra-Community).
+scenario band_b_intra_community_4000km is:
+    the distance of flight EI 111 is 4000 km.
+    flight EI 111 is intra-Community.
+    one expects answers ["_ is entitled to compensation of 400 for flight EI 111"].
+
+query one is:
+    which passenger is entitled to compensation of which amount for which flight.

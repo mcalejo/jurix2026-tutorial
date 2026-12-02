@@ -197,7 +197,7 @@ the snap maximum allotment of a household is an amount N if
 
 | System | Checked |
 |---|---|
-| Axiom RuleSpec | Axiom's engine, 473 of 473; written back, 37 of 39, 2 refused |
+| Axiom RuleSpec | Axiom's engine, 788 of 788; written back, 38 of 40, 2 refused |
 | PolicyEngine, OpenFisca | the models' engines, 719 of 774; French income tax 2,286 of 2,302 |
 | Catala | Catala's interpreter, 129 of 129; written back, 42 of 42 |
 | **RUML** | RUML's tests and generated cases, 3,508 of 3,508; written back, 80 of 80 |

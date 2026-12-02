@@ -74,7 +74,7 @@ Researchers in artificial intelligence and law, legal knowledge engineers, Rules
 
 **Prerequisites.** None, beyond a proficiency in English. Some knowledge of logic programming or of a rule engine might be useful, but is not assumed. No knowledge of Logical English, LPS or any of the other rule languages is needed.
 
-**What to bring.** For the hands-on part, a laptop with a web browser. Nothing needs to be installed. A recording will be shown for anyone without a laptop.
+**What to bring.** For the hands-on part, a laptop with a web browser. Nothing needs to be installed. Demo recording will be shown for anyone without a laptop.
 
 ## Tools and materials
 

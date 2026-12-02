@@ -1,0 +1,60 @@
+% Règlement (CE) n° 261/2004, article 7, paragraphe 1, en Français Logique.
+% Brouillon du LE Assistant à partir du texte français, corrigé à la main
+% (le modèle avait gardé les mots-clés anglais). Mêmes scénarios que eu261_drafted.le.
+la langue cible est : prolog.
+
+les modèles sont :
+*un passager* a droit à une indemnisation de *un montant* euros pour *un vol*,
+*un vol* parcourt *un nombre* km,
+*un vol* est intracommunautaire.
+
+la base de connaissances article_7_1_ue261 comprend :
+
+% a) 250 euros pour tous les vols de 1 500 kilomètres ou moins
+un passager a droit à une indemnisation de 250 euros pour un vol
+si le vol parcourt une distance km
+    et la distance =< 1500.
+
+% b) 400 euros pour tous les vols intracommunautaires de plus de 1 500 kilomètres,
+%    et pour tous les autres vols de 1 500 à 3 500 kilomètres
+un passager a droit à une indemnisation de 400 euros pour un vol
+si le vol est intracommunautaire
+    et le vol parcourt une distance km
+    et la distance > 1500.
+
+un passager a droit à une indemnisation de 400 euros pour un vol
+si il n'est pas vrai que le vol est intracommunautaire
+    et le vol parcourt une distance km
+    et la distance > 1500
+    et la distance =< 3500.
+
+% c) 600 euros pour tous les vols qui ne relèvent pas des points a) ou b)
+un passager a droit à une indemnisation de 600 euros pour un vol
+si il n'est pas vrai que le vol est intracommunautaire
+    et le vol parcourt une distance km
+    et la distance > 3500.
+
+scénario bande_a est :
+    AF1200 parcourt 1200 km.
+    un attend les réponses ["_ a droit à une indemnisation de 250 euros pour AF1200"].
+
+scénario bande_b_intracommunautaire est :
+    RY2000 parcourt 2000 km.
+    RY2000 est intracommunautaire.
+    un attend les réponses ["_ a droit à une indemnisation de 400 euros pour RY2000"].
+
+scénario bande_b_autre_vol est :
+    AA2500 parcourt 2500 km.
+    un attend les réponses ["_ a droit à une indemnisation de 400 euros pour AA2500"].
+
+scénario bande_c est :
+    BA4500 parcourt 4500 km.
+    un attend les réponses ["_ a droit à une indemnisation de 600 euros pour BA4500"].
+
+scénario intracommunautaire_4000_km est :
+    EI4000 parcourt 4000 km.
+    EI4000 est intracommunautaire.
+    un attend les réponses ["_ a droit à une indemnisation de 400 euros pour EI4000"].
+
+requête un est :
+    quel passager a droit à une indemnisation de quel montant euros pour quel vol.
