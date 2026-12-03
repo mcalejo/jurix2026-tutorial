@@ -1,0 +1,8 @@
+# GitHub Pages (Jekyll) settings.
+# The Marp slide sources start with a front-matter block, so Jekyll would
+# turn each into an .html page that collides with the slides Marp built.
+# Excluding them publishes the committed Marp .html files unchanged.
+exclude:
+  - Miguel/slides.md
+  - abandonedDraftForBob/slides-nationality.md
+  - abandonedDraftForBob/slides-underground.md

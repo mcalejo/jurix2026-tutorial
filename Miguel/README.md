@@ -67,7 +67,7 @@ already. Do not cut the hands-on below 12 minutes.
 | `demos/tour_demo.md` | The script of the tour's demo |
 | `demos/writing_demo.md` | The script of the drafting demo, with the English and French texts of Article 7(1) |
 | `lab/index.html` | The page for the students: the three exercises, with links that open each example, and the answers. One file, no other files needed |
-| `demos/eu261_drafted.le`, `demos/eu261_drafted_fr.le` | The fallbacks of the writing demo (2 December 2026): the English draft of the LE Assistant (Claude Haiku 4.5), unedited, and the French version, corrected by hand because the model kept the English keywords. All tests of both pass |
+| `demos/eu261_drafted.le`, `demos/eu261_drafted_fr.le`, `demos/sources/` | The fallbacks of the writing demo (2 December 2026): the English draft of the LE Assistant (Claude Haiku 4.5), rules and scenarios unedited, and the French version, corrected by hand because the model kept the English keywords. Their provenance is in Logical English: each rule is labelled `with provenance` its point of Article 7(1), with a quotation that the verifier checks against the article's text in `sources/`; a fact with trailers says who drafted the program (and, in French, who corrected it); the scenario `provenance` tests it. All tests of both pass, with no warnings |
 | `demos/videos/*.mp4` | Silent backup videos, to narrate live, with short subtitles: `demo1_tour` (2:30), `demo2_writing` (2:33), `exercise1_legalruleml`, `exercise2_break_a_rule`, `exercise3_drools` (2:15 each). Made on 2 December 2026 on local servers; the scripts are `jurix_*.cjs` in lpsPlus `docs/sales/videos` |
 
 To present: open `slides.html` in a browser, press **F** for full screen and

@@ -1,0 +1,6 @@
+Regulation (EC) No 261/2004 of the European Parliament and of the Council of 11 February 2004, Article 7 (Right to compensation), paragraph 1.
+
+1. Where reference is made to this Article, passengers shall receive compensation amounting to:
+(a) EUR 250 for all flights of 1 500 kilometres or less;
+(b) EUR 400 for all intra-Community flights of more than 1 500 kilometres, and for all other flights between 1 500 and 3 500 kilometres;
+(c) EUR 600 for all flights not falling under (a) or (b).

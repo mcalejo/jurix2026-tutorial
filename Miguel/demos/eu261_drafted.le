@@ -1,27 +1,46 @@
-% Regulation (EC) No 261/2004, Article 7(1), drafted by the LE Assistant (model claude-haiku-4-5)
-% on 2 December 2026 from the English text and the request of writing_demo.md; not edited.
-% The fallback of the writing demo: its tests pass.
+% Regulation (EC) No 261/2004, Article 7(1): the fallback of the writing demo (writing_demo.md).
+% The rules and the scenarios are the LE Assistant's draft, not edited. The provenance
+% statements (the rule labels, the document facts and the drafting fact) were added after.
 the target language is: prolog.
 
 the templates are:
     *a passenger* is entitled to compensation of *an amount* for *a flight*.
     the distance of *a flight* is *a number* km.
     *a flight* is intra-Community.
+    *a program* is drafted by *an author* with *a model* on *a date*.
 
 the knowledge base eu261_article_7_1 includes:
 
+% Where the rules come from, and where this program comes from.
+Regulation 261 of 2004 is published at "https://eur-lex.europa.eu/eli/reg/2004/261/oj".
+the text of Regulation 261 of 2004 is at "sources/eu261_article_7_1_en.txt".
+the writing demo script is published at "https://github.com/mcalejo/jurix2026-tutorial/blob/main/Miguel/demos/writing_demo.md".
+the text of the writing demo script is at "writing_demo.md".
+
+this program is drafted by the LE Assistant with "claude-haiku-4-5" on 2026-12-02,
+    according to the LE editor,
+    as stated in the writing demo script at "The request to the LE Assistant",
+    confer "Write Logical English for this article.",
+    because "the fallback of the writing demo, saved at the rehearsal".
+
 % (a) EUR 250 for flights of 1 500 kilometres or less
+rule band_a with provenance Regulation 261 of 2004 at "Article 7(1)(a)",
+        confer "EUR 250 for all flights of 1 500 kilometres or less":
 a passenger is entitled to compensation of 250 for a flight
     if the distance of the flight is a distance km
     and the distance =< 1500.
 
 % (b) EUR 400 for intra-Community flights of more than 1 500 kilometres,
 %     and for all other flights between 1 500 and 3 500 kilometres
+rule band_b_intra_community with provenance Regulation 261 of 2004 at "Article 7(1)(b)",
+        confer "EUR 400 for all intra-Community flights of more than 1 500 kilometres":
 a passenger is entitled to compensation of 400 for a flight
     if the flight is intra-Community
     and the distance of the flight is a distance km
     and the distance > 1500.
 
+rule band_b_other with provenance Regulation 261 of 2004 at "Article 7(1)(b)",
+        confer "for all other flights between 1 500 and 3 500 kilometres":
 a passenger is entitled to compensation of 400 for a flight
     if it is not the case that
         the flight is intra-Community
@@ -32,6 +51,8 @@ a passenger is entitled to compensation of 400 for a flight
 % (c) EUR 600 for all flights not falling under (a) or (b)
 % This applies only when distance > 3500 AND it is not an intra-Community flight
 % (since intra-Community flights > 1500 get 400 under rule (b))
+rule band_c with provenance Regulation 261 of 2004 at "Article 7(1)(c)",
+        confer "EUR 600 for all flights not falling under (a) or (b)":
 a passenger is entitled to compensation of 600 for a flight
     if it is not the case that
         the flight is intra-Community
@@ -69,3 +90,9 @@ scenario band_b_intra_community_4000km is:
 
 query one is:
     which passenger is entitled to compensation of which amount for which flight.
+
+scenario provenance is:
+    provenance expects answers ["this program is drafted by the LE Assistant with claude-haiku-4-5 on 2026-12-02"].
+
+query provenance is:
+    which program is drafted by which author with which model on which date.

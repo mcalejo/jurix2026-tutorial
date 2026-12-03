@@ -1,27 +1,52 @@
-% Règlement (CE) n° 261/2004, article 7, paragraphe 1, en Français Logique.
-% Brouillon du LE Assistant à partir du texte français, corrigé à la main
-% (le modèle avait gardé les mots-clés anglais). Mêmes scénarios que eu261_drafted.le.
+% Règlement (CE) n° 261/2004, article 7, paragraphe 1, en Français Logique : la version
+% française de la démonstration (writing_demo.md, étape 5). Le LE Assistant a écrit un
+% brouillon à partir du texte français, mais il a gardé les mots-clés anglais, et le
+% brouillon ne se chargeait pas. Ce programme est ce brouillon, corrigé à la main.
+% Mêmes scénarios que eu261_drafted.le.
 la langue cible est : prolog.
 
 les modèles sont :
 *un passager* a droit à une indemnisation de *un montant* euros pour *un vol*,
 *un vol* parcourt *un nombre* km,
-*un vol* est intracommunautaire.
+*un vol* est intracommunautaire,
+*un programme* est rédigé par *un auteur* avec *un modèle* le *une date*,
+*un programme* est corrigé par *un auteur* le *une date*.
 
 la base de connaissances article_7_1_ue261 comprend :
 
+% D'où viennent les règles, et d'où vient ce programme.
+le Règlement 261 de 2004 est publié à "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32004R0261".
+le texte du Règlement 261 de 2004 est à "sources/eu261_article_7_1_fr.txt".
+le script de la démonstration est publié à "https://github.com/mcalejo/jurix2026-tutorial/blob/main/Miguel/demos/writing_demo.md".
+le texte du script de la démonstration est à "writing_demo.md".
+
+ce programme est rédigé par le LE Assistant avec "claude-haiku-4-5" le 2026-12-02,
+    selon l'éditeur LE,
+    comme indiqué dans le script de la démonstration à "The text (French)",
+    confer "Écris ces règles en Français Logique, avec les mêmes scénarios.",
+    au motif que "le brouillon du modèle, à partir du texte français de l'article".
+
+ce programme est corrigé par "Claude Opus 5.5" le 2026-12-02,
+    au motif que "le modèle avait gardé les mots-clés anglais (the target language, the knowledge base), et le brouillon ne se chargeait pas".
+
 % a) 250 euros pour tous les vols de 1 500 kilomètres ou moins
+règle bande_a avec pour source le Règlement 261 de 2004 à "article 7, paragraphe 1, point a)",
+        confer "250 euros pour tous les vols de 1 500 kilomètres ou moins" :
 un passager a droit à une indemnisation de 250 euros pour un vol
 si le vol parcourt une distance km
     et la distance =< 1500.
 
 % b) 400 euros pour tous les vols intracommunautaires de plus de 1 500 kilomètres,
 %    et pour tous les autres vols de 1 500 à 3 500 kilomètres
+règle bande_b_intracommunautaire avec pour source le Règlement 261 de 2004 à "article 7, paragraphe 1, point b)",
+        confer "400 euros pour tous les vols intracommunautaires de plus de 1 500 kilomètres" :
 un passager a droit à une indemnisation de 400 euros pour un vol
 si le vol est intracommunautaire
     et le vol parcourt une distance km
     et la distance > 1500.
 
+règle bande_b_autre_vol avec pour source le Règlement 261 de 2004 à "article 7, paragraphe 1, point b)",
+        confer "pour tous les autres vols de 1 500 à 3 500 kilomètres" :
 un passager a droit à une indemnisation de 400 euros pour un vol
 si il n'est pas vrai que le vol est intracommunautaire
     et le vol parcourt une distance km
@@ -29,6 +54,8 @@ si il n'est pas vrai que le vol est intracommunautaire
     et la distance =< 3500.
 
 % c) 600 euros pour tous les vols qui ne relèvent pas des points a) ou b)
+règle bande_c avec pour source le Règlement 261 de 2004 à "article 7, paragraphe 1, point c)",
+        confer "600 euros pour tous les vols qui ne relèvent pas des points a) ou b)" :
 un passager a droit à une indemnisation de 600 euros pour un vol
 si il n'est pas vrai que le vol est intracommunautaire
     et le vol parcourt une distance km
@@ -56,5 +83,12 @@ scénario intracommunautaire_4000_km est :
     EI4000 est intracommunautaire.
     un attend les réponses ["_ a droit à une indemnisation de 400 euros pour EI4000"].
 
+scénario provenance est :
+    provenance attend les réponses ["ce programme est rédigé par le LE Assistant avec claude-haiku-4-5 le 2026-12-02 et ce programme est corrigé par Claude Opus 5.5 le 2026-12-02"].
+
 requête un est :
     quel passager a droit à une indemnisation de quel montant euros pour quel vol.
+
+requête provenance est :
+    quel programme est rédigé par quel auteur avec quel modèle le quelle date
+    et le programme est corrigé par quel correcteur le quelle autre date.
