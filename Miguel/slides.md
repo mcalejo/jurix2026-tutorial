@@ -114,7 +114,7 @@ Open source: the folder migration/ of LogicalEnglish2 (and Deploy as Solidity, t
 
 </div>
 
-<div class="maplink">The ideas that the 21 systems share, as a map: <a href="https://le2.logicalcontracts.com/docs/user/integrations/systems-map.html">le2.logicalcontracts.com/docs/user/integrations/systems-map.html ↗</a></div>
+<div class="maplink">The concepts the 21 systems share, as a map: <a href="https://le2.logicalcontracts.com/docs/user/integrations/systems-map.html">le2.logicalcontracts.com/docs/user/integrations/systems-map.html ↗</a></div>
 
 <!--
 Twenty-one, counting PolicyEngine and OpenFisca as one, and s(CASP) and Prolog as one: the rows of the Migration Gallery (le2.logicalcontracts.com, Help ▸ the Migration Gallery; docs/user/integrations/gallery.md).
