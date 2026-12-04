@@ -11,7 +11,7 @@ A 90-minute spotlight tutorial at [JURIX 2026](https://www.irit.fr/jurix2026/), 
 | **Registration** | Through the [JURIX 2026 conference registration](https://www.irit.fr/jurix2026/). |
 
 ## Presented by
-Robert Kowalski (Imperial College London) and Miguel Calejo (Logical Contracts)
+Robert Kowalski (Imperial College London) and Miguel Calejo (AINexus and Logical Contracts)
 
 ## Abstract
 
