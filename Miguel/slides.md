@@ -15,6 +15,28 @@ footer: 'Logical English as a Lingua Franca · JURIX 2026 tutorial · Toulouse, 
 
 <img class="logo" src="images/lc-logo.png" alt="Logical Contracts">
 
+<script>
+/* The overview (key O) tells this page which slide was clicked through the browser's local storage.
+   Safari does not pass that message between two pages opened from files on the disk, so the
+   thumbnail also sends the slide number directly, and this page goes to it. */
+(function () {
+  var view = new URLSearchParams(location.search).get('view');
+  if (view === 'overview') {
+    document.addEventListener('click', function (ev) {
+      var svg = ev.target.closest && ev.target.closest('svg[data-marpit-svg]');
+      if (!svg) return;
+      var i = Array.prototype.indexOf.call(document.querySelectorAll('svg[data-marpit-svg]'), svg);
+      if (i >= 0) window.parent.postMessage({ jurixSlide: i + 1 }, '*');
+    }, true);
+  } else if (!view) {
+    window.addEventListener('message', function (ev) {
+      var n = ev.data && ev.data.jurixSlide;
+      if (typeof n === 'number' && location.hash !== '#' + n) location.hash = '#' + n;
+    });
+  }
+})();
+</script>
+
 # Twenty-one rule systems, one readable language
 ## A tour, writing rules from ordinary language, and hands-on
 
@@ -24,12 +46,13 @@ JURIX 2026 tutorial · Toulouse · 8 December 2026
 <!--
 The clock is the tutorial's clock: Robert's part is 0:00 to 0:30. Mine is 38 minutes:
 - 0:30 Title and the lab page (1 minute).
-- 0:31 The tour of twenty-one systems (12 minutes, with a 3-minute live demo).
+- 0:31 Section 0, LE and LPS enhancements (1 minute, two slides, no demonstration).
+- 0:32 The tour of twenty-one systems (11 minutes, with a 3-minute live demo).
 - 0:43 Writing rules from ordinary language (7 minutes, a 4-minute live demo).
 - 0:50 Hands-on (15 minutes). Robert and I walk around the room.
 - 1:05 Limitations, and what to take home (3 minutes).
 - 1:08 Discussion, until 1:20. 1:20 to 1:30 is slack: do not plan anything for it.
-If Robert runs late, cut in this order: the "What the tour shows" slide, the languages slide, then exercise 3 of the hands-on (it is optional already). Never cut the hands-on below 12 minutes.
+If Robert runs late, cut in this order: the "What the tour shows" slide, the languages slide, section 0 (say only "the Help menus have the rest"), then exercise 3 of the hands-on (it is optional already). Never cut the hands-on below 12 minutes.
 Robert's last slide made three claims. The third one, "LLMs can help to write LE", is part 2 of this talk. The second, "LE as a lingua franca", is the tour.
 Ask the room to open the lab page now: the QR code is on the next slide, and the page loads while the tour runs.
 -->
@@ -66,12 +89,88 @@ Time: 0:30. The address assumes GitHub Pages on the tutorial repository (see REA
 
 <!-- _class: divider -->
 
+# 0 · LE and LPS enhancements
+
+What is new since the basics in Robert's part: in the language, and in the editors
+
+<!--
+Time: 0:31. Two slides, one minute in all: say what exists and where it is documented, do not demonstrate. Robert showed the core: rules as beliefs, negation as failure, variables with "a" and "the", and the three kinds of goals of LPS.
+-->
+
+---
+
+# The language: the few additions that matter most
+
+<div class="dense">
+
+| Addition | What it says | Example |
+|---|---|---|
+| **Provenance** | Each rule names the text it comes from; explanations quote it | `rule ps1 with provenance the Act at section 29:` |
+| **Included resources** | A program uses other programs, shipped libraries (dates and periods, rounding, lists, text), Prolog files, and scenarios kept elsewhere | `the knowledge base tax includes these resources: lib/temporal.` |
+| **Scenarios as tests** | A scenario states facts; its expected answers make it a test that runs on every change | `q expects answers ["…"].` |
+| **Regulatory constructs** | Obligations, prohibitions and permissions; `otherwise` cascades; decision tables | `a party is obliged that …` |
+| **Constants and functions** | Names for fixed values; templates that compute one value | `the constants are:` · `the functions are:` |
+| **Six languages** | The keywords in English, Portuguese, Spanish, French, Italian and German | `the target language is: prolog.` |
+
+</div>
+
+<div class="maplink">All of it: <a href="https://le2.logicalcontracts.com/docs/user/reference/language" target="_blank" rel="noopener">the Logical English syntax summary ↗</a> · <a href="https://lps2.logicalcontracts.com/docs/user/reference/le-for-lps" target="_blank" rel="noopener">Logical English for LPS ↗</a></div>
+
+<!--
+Only six, out of many: the reference has the rest (aggregates, dates, memorable templates, case searches, views, …).
+Provenance is what the tour relies on: every twin's rule says where in the source it comes from.
+The shipped libraries: temporal (dates and periods), rounding, lists, text, maths, deontic; language reference §14.
+-->
+
+---
+
+<!-- _class: compact -->
+
+# The editors: what Robert's part did not show
+
+<div class="cols">
+<div>
+
+### Logical English editor (LE2)
+
+- **Explanations** of every answer, and **Why not** for a query with no answer
+- **What if**: scenario variations, and **Flip**: the smallest change that changes the answer
+- **Case searches**: every case the rules allow, not only the scenarios
+- **Radial Tree** of a query, and the **Proof Game**, a proof built by hand
+- **Assistants** (a language model): from a text to LE, and facts written in English
+- **Test report**, readable documents, and **File ▸ Open** of 21 other systems
+
+</div>
+<div>
+
+### LPS editor (LPS2)
+
+- **Timeline** of events, actions and fluents, and an **animation** of the world
+- **Asking why** an action happened, or was refused
+- **Legal view**: who may do what, and when
+- **Deploy as Solidity**: a contract to an Ethereum ledger
+
+### Documentation
+
+<a href="https://le2.logicalcontracts.com/docs/user/guide/editor" target="_blank" rel="noopener">How to use the LE2 editor ↗</a> · <a href="https://le2.logicalcontracts.com/docs/user/tutorials/querying-a-program" target="_blank" rel="noopener">Querying a program ↗</a> · <a href="https://le2.logicalcontracts.com/docs/user/guide/proof-game" target="_blank" rel="noopener">The Proof Game ↗</a> · <a href="https://le2.logicalcontracts.com/docs/user/guide/assistants" target="_blank" rel="noopener">The assistants ↗</a> · <a href="https://lps2.logicalcontracts.com/docs/user/guide/ide" target="_blank" rel="noopener">Using the LPS2 editor ↗</a>
+
+</div>
+</div>
+
+<!--
+The exercises use only a few of these: the test report (exercise 2) and the timeline (exercise 3). The rest is for later: every one is in the Help menu of each editor.
+-->
+
+---
+
+<!-- _class: divider -->
+
 # 1 · A tour of twenty-one rule systems, in five families
 
 For each system: a real program, its Logical English twin, and how we checked the twin
 
 <!--
-Time: 0:31. This part ends at 0:43.
+Time: 0:32. This part ends at 0:43.
 The proposal said sixteen. Since then, five more: LOMO (EU law), RUML (German rulemaps), Excel workbooks, Ponens (policies for AI agents), and DMN counted on its own.
 The pace is fast on purpose. The slides stay online, and the Migration Gallery has every number: nobody must read every line now.
 -->
@@ -123,16 +222,18 @@ Public twins (the source licence allows it): LegalRuleML, s(CASP), Blawx, Epilog
 
 ---
 
-<!-- _class: sys -->
+<!-- _class: sys tight -->
 
-# LegalRuleML <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/legalruleml">guide ↗</a>
+# LegalRuleML <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/legalruleml" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/examples/normalized/ex5-section29new-normal.lrml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/legalruleml/ex5_section29new/ex5_section29new" target="_blank" rel="noopener" title="Open the twin in the editor: ex5_section29new">Twin ↗</a>
 
 <div class="sub"><span class="fam">1 of 21 · Legal and academic formalisms</span> section 29 of an Australian credit act</div>
+
+<div class="principle">An OASIS standard in XML for legal norms: rules that are strict or defeasible, with obligations, permissions and prohibitions, overrides and reparations, each tied to its source. <span class="hint">more…</span><div class="more">A LegalRuleML document wraps RuleML rules in legal statements. A defeasible rule holds unless a stronger rule overrides it (<i>lrml:Override</i>). A deontic conclusion (obligation, permission, prohibition) can be violated, and a reparation says what follows then, for example a penalty. Each statement can carry its legal source, its authority, its jurisdiction and alternative interpretations. LegalRuleML is a format, not an engine: defeasible reasoners such as SPINdle run it.</div></div>
 
 <div class="cols twin">
 <div>
 
-### The original · the OASIS standard, in XML: prescriptive statement ps1
+### The original · statement ps1, and the Override that makes rule 2 (ps2) an exception to it
 
 ```xml
 <lrml:PrescriptiveStatement key="ps1"><lrml:hasTemplate>
@@ -153,6 +254,9 @@ Public twins (the source licence allows it): LegalRuleML, s(CASP), Blawx, Epilog
  </ruleml:formula></lrml:SuborderList></ruleml:then>
 </ruleml:Rule>
 </lrml:hasTemplate></lrml:PrescriptiveStatement>
+<!-- rule2 A person can engage in a credit activity
+     if the person hold a licence -->
+<lrml:Override over="#ps2" under="#ps1"/>
 ```
 
 </div>
@@ -168,14 +272,16 @@ a party is forbidden that the party engages in
     and it is not the case that
         the party holds a credit licence.
 
-rule reparation_1_1:
-a party is obliged that the party pays 200 penalty units if
-    the prohibition of the party that the party engages
-        in a credit activity is violated.
+rule ps2:
+a party is permitted that the party engages in
+        a credit activity if
+    the party holds a credit licence.
 ```
 
 </div>
 </div>
+
+<div class="apps"><b>Best known for</b> The DAPRECO knowledge base: the GDPR in LegalRuleML (University of Luxembourg); the examples of the OASIS specification, such as this one.</div>
 
 <div class="checked">
 
@@ -191,9 +297,11 @@ The condition "without a credit licence" is not in ps1: it comes from the Overri
 
 <!-- _class: sys -->
 
-# s(CASP) and Prolog <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/scasp">guide ↗</a>
+# s(CASP) and Prolog <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/scasp" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/SWI-Prolog/sCASP/blob/master/test/all_programs/birds.pl" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/scasp/birds/birds" target="_blank" rel="noopener" title="Open the twin in the editor: birds">Twin ↗</a>
 
 <div class="sub"><span class="fam">2 of 21 · Legal and academic formalisms</span> birds that fly, and birds that do not</div>
+
+<div class="principle">Answer Set Programming, run top-down from the query: negation, constraints and assumptions are allowed, and every answer comes with its justification. <span class="hint">more…</span><div class="more">s(CASP) runs normal logic programs with constraints under the stable model semantics, but goal-directed, as Prolog does, so it needs no grounding. Negation as failure and classical negation exist side by side. It can assume facts (abduction), reason about what is not known, and give each answer a justification tree in readable text. Its programs look like Prolog.</div></div>
 
 <div class="cols twin">
 <div>
@@ -233,6 +341,8 @@ a thing can not fly if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> The reasoner inside Blawx; advisors for clinical guidelines, such as heart-failure management (University of Texas at Dallas).</div>
+
 <div class="checked">
 
 **Checked against** **s(CASP)** itself: **21 of 21** answers, 2 more waiting · **both ways**: 93 LE examples written as s(CASP) and read again, 87 give the same program
@@ -247,9 +357,11 @@ Two negations: "not ab(X)" is negation as failure; "-flies" is classical (strong
 
 <!-- _class: sys -->
 
-# Blawx <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/blawx">guide ↗</a>
+# Blawx <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/blawx" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/Lexpedite/blawx/blob/3de892f67854292b304c9a55c5e2cd2058d3d418/blawx/static/blawx/examples/bird.yaml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/blawx/bird/bird" target="_blank" rel="noopener" title="Open the twin in the editor: bird">Twin ↗</a>
 
 <div class="sub"><span class="fam">3 of 21 · Legal and academic formalisms</span> the New Bird Act: sections that defeat each other</div>
+
+<div class="principle">Rules as code in a web browser: paste the legislation, then encode each section with drag-and-drop blocks; s(CASP) answers questions and explains them section by section. <span class="hint">more…</span><div class="more">Blawx keeps the text of the law beside its encoding. Its blocks declare an ontology (categories, attributes, relationships), rules and exceptions, where one rule overrides another. Tests are scenarios with questions; each answer comes with an explanation that cites the sections it used. Blawx is open source, by Jason Morris (Lexpedite).</div></div>
 
 <div class="cols twin" style="grid-template-columns: minmax(0,11fr) minmax(0,10fr)">
 <div>
@@ -306,6 +418,8 @@ a thing can fly if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Rules-as-code experiments in the Canadian federal government, such as an encoding of parts of the Old Age Security Act.</div>
+
 <div class="checked">
 
 **Checked against** the reasoner of **Blawx v1** (its s(CASP) program, run with the s(CASP) library of SWI-Prolog): **163 of 163** answers in 15 projects
@@ -313,16 +427,18 @@ a thing can fly if
 </div>
 
 <!--
-A Blawx author draws blocks; the project file keeps the s(CASP) that Blawx generates for each section, and the translator reads that. The "…" stands for 11 generated declaration lines. Defeat between sections becomes a guard in the defeated rule (section_2).
+A Blawx author draws blocks; the project file keeps the s(CASP) that Blawx generates for each section, and the translator reads that. The "…" stands for 11 generated declaration lines. Defeat between sections becomes a guard in the defeated rule (section_2). The twin also uses two other sections of the project: the guard "the thing can fly under section_5" comes from section 5's encoding (blawx_defeated(sec_3_section,-flies,A) :- holds(sec_5_section,flies,A)), and section_2's "the thing is a bird" from section 2's (according_to(sec_2_section,flies,A) :- bird(A)).
 -->
 
 ---
 
 <!-- _class: sys -->
 
-# Epilog <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/epilog">guide ↗</a>
+# Epilog <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/epilog" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="http://epilog.stanford.edu/homepage/game.php?game=tictactoe" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/epilog/tictactoe/tictactoe.le" target="_blank" rel="noopener" title="Open the twin in the editor: tictactoe">Twin ↗</a>
 
 <div class="sub"><span class="fam">4 of 21 · Legal and academic formalisms</span> a move of tic-tac-toe, as causal laws</div>
+
+<div class="principle">Dynamic Logic Programming from Stanford: the data, the view rules that define relations from it, and the operation rules that say how actions change it are kept apart. <span class="hint">more…</span><div class="more">An Epilog program has a dataset of facts, view definitions (rules with no side effects) and operation definitions (<i>==></i>) that turn an action into additions and deletions of facts. This fits anything whose state changes over time: games, workflows, the legal state of a case. EpilogJS runs Epilog in a browser.</div></div>
 
 <div class="cols twin" style="grid-template-columns: minmax(0,9fr) minmax(0,11fr)">
 <div>
@@ -361,6 +477,8 @@ then x is a control
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Stanford's course on Logic Programming; game descriptions in the style of General Game Playing, such as this tic-tac-toe.</div>
+
 <div class="checked">
 
 **Checked against** **EpilogJS**: **21 of 21** query answers in 6 rulesets; **71 of 75** games and 2 programs with operations end in the state of EpilogJS
@@ -375,9 +493,11 @@ Epilog, from Stanford CodeX, keeps facts, rules that derive facts, and operation
 
 <!-- _class: sys -->
 
-# L4 <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/l4">guide ↗</a>
+# L4 <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/l4" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/smucclaw/l4-ide/blob/5e082cf1ecd9876969293edd8afff0f6577aa56e/doc/courses/foundation/eligibility-rule.l4" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/l4/eligibility_rule/eligibility_rule" target="_blank" rel="noopener" title="Open the twin in the editor: eligibility_rule">Twin ↗</a>
 
 <div class="sub"><span class="fam">5 of 21 · Legal and academic formalisms</span> an eligibility rule, from the first tutorial of L4</div>
+
+<div class="principle">Laws and contracts as programs: typed decision rules, and contracts in which parties MUST, MAY or SHANT act before a deadline, with what follows if they do or do not. <span class="hint">more…</span><div class="more">L4 has two halves. The constitutive half is typed records and decision functions. The regulative half says that a party MUST, MAY or SHANT do an action WITHIN a deadline, HENCE what follows, LEST what follows a breach. Its tools explain, test and model-check contracts, and serve rules as web services. L4 comes from the Centre for Computational Law of Singapore Management University; the company Legalese develops it.</div></div>
 
 <div class="cols twin">
 <div>
@@ -422,6 +542,8 @@ an applicant has shown valid identification if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> The research programme in computational law of Singapore Management University; rules-as-code pilots of Legalese.</div>
+
 <div class="checked">
 
 **Checked against** the evaluator of **L4** (April 2026): **621 of 621** rule answers; contracts in LE for LPS: **87 of 95** runs end where L4 ends
@@ -436,9 +558,11 @@ L4, from Singapore Management University (Legalese), is typed and functional. Ru
 
 <!-- _class: sys -->
 
-# LOMO <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/lomo">guide ↗</a>
+# LOMO <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/lomo" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://code.europa.eu/drpm/lomo/-/blob/cfe522d164a6b6a345269bb1e25624f9ccbc6967/data/other/financial-reporting-dir_2013_34-lomo-manual.ttl" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/lomo/other/financial_reporting_dir_2013_34_lomo_manual&amp;query=obligations" target="_blank" rel="noopener" title="Open the twin in the editor: financial_reporting_dir_2013_34_lomo_manual">Twin ↗</a>
 
 <div class="sub"><span class="fam">6 of 21 · Legal and academic formalisms</span> who must transpose the EU Accounting Directive, and by when</div>
+
+<div class="principle">An ontology of the European institutions that describes, in RDF, the obligations, permissions and prohibitions of a legal text: who bears them, about what, from which provision. <span class="hint">more…</span><div class="more">LOMO does not run rules. A description names each norm, its kind (obligation, permission, prohibition, right), who must act, the action and its object, its conditions in words, and the provision it comes from (an ELI address). It uses the W3C standards OWL, SKOS and SHACL, so that registers of obligations can be linked across the EU.</div></div>
 
 <div class="cols twin" style="grid-template-columns: minmax(0,1fr) minmax(0,1fr)">
 <div>
@@ -488,6 +612,8 @@ norm transposition obligation has the legal text
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Machine-readable registers of EU legal obligations, linked to EUR-Lex; listed among the EU vocabularies of the Publications Office.</div>
+
 <div class="checked">
 
 **Checked against** LOMO's own **7 search queries** (rdflib): the same 1,977 rows, **131 of 131** files; its validity rules (pySHACL): the same 166 results · **both ways**: 131 of 131
@@ -502,9 +628,11 @@ LOMO, new (26 November): the Legal Obligation Metadata Ontology of the European 
 
 <!-- _class: sys -->
 
-# Axiom RuleSpec <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/rulespec">guide ↗</a>
+# Axiom RuleSpec <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/rulespec" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/TheAxiomFoundation/rulespec-us/blob/f468c8daeb3c0e7184b85be7fb97585475d74a1b/us/policies/usda/snap/fy-2024-cola/maximum-allotments.yaml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/rulespec/snap/us_policies_usda_snap_fy_2024_cola_maximum_allotments" target="_blank" rel="noopener" title="Open the twin in the editor: snap fy_2024 maximum_allotments">Twin ↗</a>
 
 <div class="sub"><span class="fam">7 of 21 · Rules as Code</span> the maximum allotment of the US food stamps (SNAP)</div>
+
+<div class="principle">United States law as small YAML programs, one per provision: values computed by formulas, parameters that change by date, and test cases, each citing its statute. <span class="hint">more…</span><div class="more">The Axiom Foundation publishes US statutes, regulations and agency policies as RuleSpec modules. A module declares its inputs, its parameters with their effective dates, and the values it computes, written as formulas over them. Modules import each other. Test cases in the same file give inputs and the expected outputs.</div></div>
 
 <div class="cols twin">
 <div>
@@ -554,6 +682,8 @@ the snap maximum allotment of a household is an amount N if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> The US food-assistance (SNAP) and Medicaid rules of the Axiom Foundation's library.</div>
+
 <div class="checked">
 
 **Checked against** the engine of **Axiom**: **788 of 788** answers in 40 programs · **both ways**: written back, 38 of 40 pass on Axiom, 2 refused with the reasons
@@ -568,9 +698,11 @@ Every value has dated versions (effective_from) and a source; the twin keeps the
 
 <!-- _class: sys -->
 
-# PolicyEngine and OpenFisca <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/openfisca">guide ↗</a>
+# PolicyEngine and OpenFisca <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/openfisca" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/openfisca/country-template/blob/9877d0f514c13a616333bbbbd9e7e2886807e985/openfisca_country_template/variables/taxes.py" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/catala/al_locatif/al_locatif" target="_blank" rel="noopener" title="A related public example: Catala al_locatif (related) (this twin is private)">Related example ↗</a>
 
 <div class="sub"><span class="fam">8 of 21 · Rules as Code</span> income tax in the country template</div>
+
+<div class="principle">Microsimulation of taxes and benefits: Python formulas over people and households for each period, parameters that change over time, and YAML tests. <span class="hint">more…</span><div class="more">Each OpenFisca variable belongs to an entity (a person, a household), has a period, and has a formula that reads other variables. Parameters are YAML files of dated values. A reform changes parameters or formulas, and the engine computes the result for millions of households at once. OpenFisca is free software (AGPL); PolicyEngine builds on it.</div></div>
 
 <div class="cols twin">
 <div>
@@ -617,6 +749,8 @@ the income tax of a person is an amount N if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> The French tax and benefit system (LexImpact, the simulators of the French administration); PolicyEngine for the US and the UK.</div>
+
 <div class="checked">
 
 **Checked against** the engines of the models: **719 of 774** test answers in 6 programmes of 3 models (the 55 differences are in the ledgers); French income tax **2,286 of 2,302** · twins private (AGPL)
@@ -629,18 +763,28 @@ The parameter taxes.income_tax_rate becomes dated rules elsewhere in the twin. E
 
 ---
 
-<!-- _class: sys -->
+<!-- _class: sys tight -->
 
-# Catala <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/catala">guide ↗</a>
+# Catala <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/catala" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/CatalaLang/catala-examples/blob/e67e42414c8bcd2dca450a6a21c94db593fc909b/us_tax_code/section_132.catala_en" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/catala/section_132/section_132" target="_blank" rel="noopener" title="Open the twin in the editor: section_132">Twin ↗</a>
 
 <div class="sub"><span class="fam">9 of 21 · Rules as Code</span> US tax code §132, the employee discount</div>
+
+<div class="principle">Literate law: each article is followed by its code. A scope computes outputs from inputs, and a later article can add an exception to an earlier definition (default logic). <span class="hint">more…</span><div class="more">Catala is a functional language with prioritised default logic: a definition can have exceptions <i>under condition</i>, as statutes do. Money, dates and durations are built-in types. Programs compile to OCaml, Python, C and other languages, so the code of a law can run in production. Inria makes Catala.</div></div>
 
 <div class="cols twin">
 <div>
 
-### The original · a paragraph of the law, and its Catala beneath it (literate programming)
+### The original · the scope's declaration (from the start of the file), then a paragraph of the law with its Catala beneath it
 
 ~~~
+```catala-metadata
+declaration scope QualifiedEmployeeDiscount:
+  input customer_price content money
+  input employee_price content money
+  output employee_discount content money
+  …
+```
+…
 #### (3) Employee discount defined
 
 The term “employee discount” means the amount by which—
@@ -665,6 +809,11 @@ scope QualifiedEmployeeDiscount:
 ### The twin, in Logical English
 
 ```
+the templates are:
+    the customer price is *an amount*; scenario element.
+    the employee discount is *an amount*.
+    the employee price is *an amount*; scenario element.
+…
 rule employee_discount with provenance
     "(3) Employee discount defined":
 the employee discount is an amount N if
@@ -675,6 +824,8 @@ the employee discount is an amount N if
 
 </div>
 </div>
+
+<div class="apps"><b>Best known for</b> French family and housing benefits, with the CNAF (the French family-benefits fund); sections of the US tax code, such as this one.</div>
 
 <div class="checked">
 
@@ -690,9 +841,11 @@ Catala twins also exist in Français Logique (the SMIC example of the gallery). 
 
 <!-- _class: sys -->
 
-# RUML <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/ruml">guide ↗</a>
+# RUML <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/ruml" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/Law-as-Code-Institute/ruml/blob/d2ac818f6ed87c2bcf5b69430adf2efa8ba3c6a4/spec/en/04-capabilities/4-14-ruml-expression.examples/haertefall.ruml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/ruml/spec/4_14_haertefall/4_14_haertefall" target="_blank" rel="noopener" title="Open the twin in the editor: 4_14_haertefall">Twin ↗</a>
 
 <div class="sub"><span class="fam">10 of 21 · Rules as Code</span> a hardship rulemap of German law</div>
+
+<div class="principle">A rulemap is a tree of yes-or-no questions about a case, taken from a law: each answer comes from the answers below it, and it can stay undefined. <span class="hint">more…</span><div class="more">RUML (the Rulemapping Logic Format, 1.0, Law as Code Institut, Berlin, November 2026) stores a rulemap as JSON: nodes labelled in the law's own words, operators (AND, OR, delegated), data points that are the inputs, and JSONata expressions. An answer is true, false or undefined. A file can carry test cases.</div></div>
 
 <div class="cols twin">
 <div>
@@ -747,6 +900,8 @@ Härtefall liegt vor holds for a case if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Rulemaps of German law; Law-as-Code pilots of German administrations, by the Rulemapping Group (funded by SPRIND).</div>
+
 <div class="checked">
 
 **Checked against** RUML's **103 evaluation tests** and generated cases: **3,508 of 3,508** in 80 rulemaps · **both ways**: 80 of 80 rulemaps give the same results
@@ -761,9 +916,11 @@ RUML, new (24 November): the Rulemapping Logic Format of Law as Code Institut, B
 
 <!-- _class: sys -->
 
-# Drools <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/drools">guide ↗</a>
+# Drools <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/drools" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/LogicalContractsOrg/lps2/blob/main/examples/migration/drools/insurance/sources/insurance.drl" target="_blank" rel="noopener" title="Where the original comes from (written by us after the system&#x27;s own examples)">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/drools/insurance/insurance.le" target="_blank" rel="noopener" title="Open the twin in the editor: insurance">Twin ↗</a>
 
 <div class="sub"><span class="fam">11 of 21 · Decision management</span> young drivers are high risk</div>
+
+<div class="principle">Production rules for Java: when patterns match facts in a working memory, Java actions insert, change or remove facts, and the engine chooses which rule fires next. <span class="hint">more…</span><div class="more">A Drools rule base is written in DRL. The application inserts its facts, Java objects, into the working memory. The engine matches them (Rete), puts the rules that match on an agenda, and fires them in order of salience; each firing can change the facts and so wake other rules. Drools is part of Red Hat's (now Apache KIE) business automation.</div></div>
 
 <div class="cols twin">
 <div>
@@ -800,6 +957,8 @@ then there is a policy for the driver with band high.
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Business rules inside Java systems of banks and insurers; the engine of Red Hat Decision Manager and Apache KIE.</div>
+
 <div class="checked">
 
 **Checked against** a session of **Drools 10.2**: **5 of 5** small rule bases end with the same working memory as Drools · the Java code in the rules is not translated
@@ -814,9 +973,11 @@ Drools changes a working memory. The twin changes the world: insert is an event,
 
 <!-- _class: sys -->
 
-# DMN <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/dmn">guide ↗</a>
+# DMN <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/dmn" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/dmn-tck/tck/blob/1e349176e5ae689d924a2a2c7a8df25c220d8b07/TestCases/compliance-level-2/0112-ruleOrder-hitpolicy-singleinoutcol/0112-ruleOrder-hitpolicy-singleinoutcol.dmn" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/dmn/tck/0112_ruleorder_hitpolicy_singleinoutcol/0112_ruleorder_hitpolicy_singleinoutcol" target="_blank" rel="noopener" title="Open the twin in the editor: 0112_ruleorder_hitpolicy_singleinoutcol">Twin ↗</a>
 
 <div class="sub"><span class="fam">12 of 21 · Decision management</span> a decision table with the RULE ORDER hit policy</div>
+
+<div class="principle">An OMG standard for business decisions: a graph of decisions and inputs, each decision given by a decision table with a hit policy, or by a FEEL expression. <span class="hint">more…</span><div class="more">A DMN model is XML, with its diagram. A decision table lists rules as rows; its hit policy (unique, first, any, collect, ...) says how the rows that match combine. FEEL is a small expression language for business analysts. Many engines run the same model (Camunda, Drools/KIE, Trisotech), and the TCK checks that they agree.</div></div>
 
 <div class="cols twin" style="grid-template-columns: minmax(0,11fr) minmax(0,9fr)">
 <div>
@@ -864,6 +1025,8 @@ the approval include a text if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Dutch government rules (RONL, the permit checks of the Omgevingsloket); decision automation with Camunda and KIE.</div>
+
 <div class="checked">
 
 **Checked against** the expected results of the **DMN TCK**: **138 of 138**; Benefit Decision Toolkit 195 of 195; Dutch RONL models 399 of 399 on Camunda 7 and Drools · **both ways**: 422 of 424 TCK cases on Drools
@@ -878,9 +1041,11 @@ A decision table stays a table in LE, with its hit policy ("with all matches" fo
 
 <!-- _class: sys -->
 
-# Oracle Intelligent Advisor <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/oia">guide ↗</a>
+# Oracle Intelligent Advisor <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/oia" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/NixonS24/Oracle-Policy-Modeling/blob/e61728248bbcddd4d10a3b63ce2b13aa3d587453/IT_Law_Assignment_Final_Submission/GST_AT_SETTLEMENT/Rules/System/Purchaser_Liability.docx" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=regulatory/dfe_funding/dfe_16_19_funding&amp;scenario=full_time&amp;query=OnProgPayment" target="_blank" rel="noopener" title="A related public example: dfe_16_19_funding (not a twin) (this twin is private)">Related example ↗</a>
 
 <div class="sub"><span class="fam">13 of 21 · Decision management</span> GST at the settlement of an Australian home sale</div>
+
+<div class="principle">Rules written in Word and Excel in nearly ordinary English, compiled into a rulebase that interviews a person and explains each decision. <span class="hint">more…</span><div class="more">An author writes conclusions with indented conditions in Word, and rule tables in Excel. Oracle's Policy Modeling tool compiles them, with entities and reasoning over time, into a rulebase. The rulebase runs as an interview or a web service, and gives a decision report for each answer. OIA was earlier Oracle Policy Automation, and before that RuleBurst.</div></div>
 
 <div class="cols twin" style="grid-template-columns: minmax(0,9fr) minmax(0,11fr)">
 <div>
@@ -925,9 +1090,11 @@ the supply is by way of sale or long term lease if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Government eligibility rules, such as the Employment Status Indicator of HM Revenue & Customs (UK) and Australian visa and Centrelink checks.</div>
+
 <div class="checked">
 
-**Checked against** the **projects' own tests**: **475 of 476** in the 2 public projects with test files; the one difference is OIA's *unknown*, read as false · twins private
+**Checked against** the **projects' own tests**: **475 of 476** in the 2 public projects with test files; the one difference is OIA's *unknown*, read as false (<a href="https://le2.logicalcontracts.com/docs/user/integrations/oia#traps" target="_blank" rel="noopener">why ↗</a>) · twins private
 
 </div>
 
@@ -939,9 +1106,11 @@ OIA rules are written in Word in the words of the policy; the Word levels become
 
 <!-- _class: sys -->
 
-# Excel workbooks <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/spreadsheets">guide ↗</a>
+# Excel workbooks <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/spreadsheets" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://www.cms.gov/files/document/2025-mlr-calculator.xlsm" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/spreadsheet/cms_mlr/cms_mlr" target="_blank" rel="noopener" title="Open the twin in the editor: cms_mlr">Twin ↗</a>
 
 <div class="sub"><span class="fam">14 of 21 · Decision management</span> the US Medical Loss Ratio rebate calculator</div>
+
+<div class="principle">A workbook is a program: input cells, formulas that compute other cells, and lookup tables. Formulas are the most widely used rule language in the world. <span class="hint">more…</span><div class="more">Rules hide in formulas (IF, VLOOKUP, SUMIFS), in named ranges and in sheets of tables, and values change when an input changes. The translator reads the cells and their formulas, turns each output cell into a rule, and takes the workbook's own values as tests.</div></div>
 
 <div class="cols twin" style="grid-template-columns: minmax(0,9fr) minmax(0,11fr)">
 <div>
@@ -982,6 +1151,8 @@ the 2 health insurance coverage individual 1 preliminary mlr
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Official calculators, such as the Medical Loss Ratio calculator of the US Centers for Medicare & Medicaid Services (this slide); tax and benefit worksheets everywhere.</div>
+
 <div class="checked">
 
 **Checked against** the **values Excel saved**, and new cases calculated by Formualizer: **2,588** values in 7 workbooks agree, 484 more waiting; this published workbook **854 of 854**
@@ -996,9 +1167,11 @@ The names of the twin come from the labels of the rows and columns: they read aw
 
 <!-- _class: sys -->
 
-# Socotra <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/socotra">guide ↗</a>
+# Socotra <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/socotra" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/socotra/product-library/blob/df4a7f851ac6e3a79ecf6b2c007d75bd6c22c9e8/Homeowners/policy/exposures/liability/perils/liability.premium.liquid" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/oipa/termlife_premium_payment/termlife_premium_payment" target="_blank" rel="noopener" title="A related public example: OIPA termlife_premium_payment (related) (this twin is private)">Related example ↗</a>
 
 <div class="sub"><span class="fam">15 of 21 · Industry, finance, compliance</span> the liability premium of a homeowners policy</div>
+
+<div class="principle">A cloud core for insurance: a product is configured, not programmed, as policy data fields, rating tables and Liquid scripts that compute the premium. <span class="hint">more…</span><div class="more">A Socotra product configuration holds the policy's structure (JSON), its rate tables (CSV) and Liquid scripts for the calculations. The platform quotes, issues, bills and handles claims from that configuration.</div></div>
 
 <div class="cols twin">
 <div>
@@ -1052,6 +1225,8 @@ the yearly commission to "Bkr_000123" for liability
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Carriers and insurtechs such as Hippo (home insurance) and Jetty (renters' insurance).</div>
+
 <div class="checked">
 
 **Checked against** the **Liquid scripts** of the products, run by a separate Liquid interpreter on generated quotes: **992 of 992**, 100 more waiting, 17 products · twins private
@@ -1059,16 +1234,18 @@ the yearly commission to "Bkr_000123" for liability
 </div>
 
 <!--
-The provenance headers (the script and its lines) are left out here. The twins were not run on the platform of Socotra. Twins private: the product library states no licence.
+The provenance headers (the script and its lines) are left out here. The condition "the exposure is covered for liability" is not in the Liquid script: it comes from the place of the peril in the product (exposures/liability/perils/liability.json). Two rules are shown in a different order from the twin's. The twins were not run on the platform of Socotra. Twins private: the product library states no licence.
 -->
 
 ---
 
 <!-- _class: sys -->
 
-# Oracle Insurance Policy Administration <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/oipa">guide ↗</a>
+# Oracle Insurance Policy Administration <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/oipa" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/migration/oipa/termlife_grace_check/sources/GraceCheck/Transaction.xml" target="_blank" rel="noopener" title="Where the original comes from (written by us after the system&#x27;s own examples)">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/oipa/termlife_grace_check/termlife_grace_check" target="_blank" rel="noopener" title="Open the twin in the editor: termlife_grace_check">Twin ↗</a>
 
 <div class="sub"><span class="fam">16 of 21 · Industry, finance, compliance</span> the grace-period check of a term life policy</div>
+
+<div class="principle">Oracle's administration of life, annuity and health policies: a product is configured, as XML transactions and business rules in the Rules Palette. <span class="hint">more…</span><div class="more">Each transaction (issue, deposit, withdrawal, lapse) is an XML document of math variables, conditions and calls to business rules. A plan inherits rules from its product and overrides them. The Rules Palette is where a configurator edits them.</div></div>
 
 <div class="cols twin">
 <div>
@@ -1103,6 +1280,8 @@ the in grace of an activity is a value if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Policy administration of life and annuity insurers, the market of Oracle's product.</div>
+
 <div class="checked">
 
 **Checked against** a **calculator** of the transaction formulas that we wrote from Oracle's public configuration guide (not Oracle's engine): **103 of 103** values in 6 transactions
@@ -1117,9 +1296,11 @@ the in grace of an activity is a value if
 
 <!-- _class: sys -->
 
-# Rune (Digital Regulatory Reporting) <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/rune">guide ↗</a>
+# Rune (Digital Regulatory Reporting) <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/rune" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://europe-west1-maven.pkg.dev/production-208613/isda-maven/com/regnosys/drr/rosetta-source/7.14.0/rosetta-source-7.14.0.jar" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=finance/interest_rate_reset/interest_rate_reset.le" target="_blank" rel="noopener" title="A related public example: CDM interest_rate_reset (not a twin) (this twin is private)">Related example ↗</a>
 
 <div class="sub"><span class="fam">17 of 21 · Industry, finance, compliance</span> a field of the ASIC derivatives trade report</div>
+
+<div class="principle">A typed language for financial rules: data types, functions and reporting rules over the Common Domain Model of trades, from which Java and other code is generated. <span class="hint">more…</span><div class="more">Rune (earlier the Rosetta DSL, now at FINOS) describes trades and their life-cycle events in the Common Domain Model (CDM). A reporting rule is a function from a trade to the fields of a report. ISDA's Digital Regulatory Reporting writes the industry's agreed reading of reporting rules this way: CFTC, EMIR, ASIC and others.</div></div>
 
 <div class="cols twin" style="grid-template-columns: minmax(0,2fr) minmax(0,3fr)">
 <div>
@@ -1165,6 +1346,8 @@ the cleared of a transaction report instruction is "N" if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> ISDA Digital Regulatory Reporting, adopted by banks such as JPMorgan and Natixis for trade reporting.</div>
+
 <div class="checked">
 
 **Checked against** the **expected reports of DRR's test pack**: **99.1%** of 103,504 fields in 28 reports · **both ways**: 2,197 of 2,249 reports identical on DRR's engine · twins private
@@ -1179,9 +1362,11 @@ Rune is the language of the Common Domain Model (FINOS) and of ISDA's Digital Re
 
 <!-- _class: sys -->
 
-# Ponens <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/ponens">guide ↗</a>
+# Ponens <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/ponens" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/imandra-ai/ponens/blob/2f91978fc19578de2af8b06f5db4b1df935f8d36/gallery/policies/approval_before_deploy.json" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/ponens/ponens_defaults/ponens_defaults.le" target="_blank" rel="noopener" title="Open the twin in the editor: ponens_defaults">Twin ↗</a>
 
 <div class="sub"><span class="fam">18 of 21 · Industry, finance, compliance</span> "approval before deploy": a policy on what an AI agent did</div>
+
+<div class="principle">Policies over the record of an AI coding agent's session: what must happen, and before what (an approval before a deploy), checked on the trace of what the agent did. <span class="hint">more…</span><div class="more">Ponens records a session of an AI coding agent as a trace: the actions, in order, with the files and results each one used and made. A policy states the order that actions must keep and what must hold before an action. Ponens checks a trace against its policies and reports each breach. Open source (MIT).</div></div>
 
 <div class="cols twin">
 <div>
@@ -1232,6 +1417,8 @@ then the policy approval_before_deploy is broken at step
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Checking AI coding-agent sessions against a team's rules, as in this example.</div>
+
 <div class="checked">
 
 **Checked against** `ponens trace check`, the evaluator of **Ponens**: **11,236 of 11,236** verdicts (212 policies × 53 traces) · **both ways**: the same 11,236
@@ -1246,9 +1433,11 @@ Ponens policies are temporal formulas over the trace of an agent's session: G = 
 
 <!-- _class: sys -->
 
-# Solidity <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/solidity">guide ↗</a>
+# Solidity <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/solidity" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/circlefin/stablecoin-evm/blob/fc85788bc7c23cefe3df1a757133048bfddadeaa/contracts/v1/FiatTokenV1.sol#L150-L156" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/solidity/fiat_token/fiat_token.le" target="_blank" rel="noopener" title="Open the twin in the editor: fiat_token">Twin ↗</a>
 
 <div class="sub"><span class="fam">19 of 21 · Ledgers and contracts</span> removing a minter from the USD Coin contract</div>
+
+<div class="principle">The language of Ethereum smart contracts: state (numbers, addresses, mappings), functions that anyone may call, and checks (require) that undo a call that breaks them. <span class="hint">more…</span><div class="more">A Solidity contract is like a class, compiled to EVM bytecode. Events log what happened; modifiers guard functions; contracts inherit from standard ones (OpenZeppelin's Ownable, ERC-20). A failed require reverts the whole call.</div></div>
 
 <div class="cols twin">
 <div>
@@ -1296,6 +1485,8 @@ then the minting allowance of the minter that is an amount
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Most contracts on Ethereum: stablecoins such as USDC, exchanges such as Uniswap.</div>
+
 <div class="checked">
 
 **Checked against** the **Ethereum main network**: 822 logged USDC transfers, mints and burns replayed as calls, **849 of 849** values agree · **both ways**: back via the Solidity compiler and an EVM
@@ -1310,9 +1501,11 @@ A revert becomes a constraint (it must not be true that…); each write becomes 
 
 <!-- _class: sys -->
 
-# Daml <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/daml">guide ↗</a>
+# Daml <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/daml" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/digital-asset/daml/blob/release/3.5.x/sdk/docs/source/sdk/tutorials/smart-contracts/daml/daml-intro-choices/daml/SimpleIou.daml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/daml/simple_iou/simple_iou.le" target="_blank" rel="noopener" title="Open the twin in the editor: simple_iou">Twin ↗</a>
 
 <div class="sub"><span class="fam">20 of 21 · Ledgers and contracts</span> an IOU that its owner can transfer</div>
+
+<div class="principle">Smart contracts as templates with signatories and choices: only the parties who sign create a contract, and exercising a choice archives it and creates others. <span class="hint">more…</span><div class="more">Daml is a Haskell-like language. Its contracts live on a Canton ledger with privacy: each party sees only the contracts it is party to. A choice says who may exercise it and what it creates. Daml Script runs scenarios as tests.</div></div>
 
 <div class="cols twin" style="grid-template-columns: minmax(0,2fr) minmax(0,3fr)">
 <div>
@@ -1371,6 +1564,8 @@ it must not be true that
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> The Canton Network; Broadridge's Distributed Ledger Repo platform.</div>
+
 <div class="checked">
 
 **Checked against** a **Canton sandbox**: **18 of 22** scripts end with exactly Daml's active contracts (the guide explains the other 4) · **both ways**: 22 of 22 exported
@@ -1385,9 +1580,11 @@ signatory, observer, controller: who signs, who sees, who may act. The controlle
 
 <!-- _class: sys -->
 
-# Bitcoin Miniscript <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/miniscript">guide ↗</a>
+# Bitcoin Miniscript <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/miniscript" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/wizardsardine/liana#about" target="_blank" rel="noopener" title="The wallet the policy describes (its README)">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/miniscript/liana_inheritance/liana_inheritance" target="_blank" rel="noopener" title="Open the twin in the editor: liana_inheritance">Twin ↗</a>
 
 <div class="sub"><span class="fam">21 of 21 · Ledgers and contracts</span> an inheritance wallet (Liana)</div>
+
+<div class="principle">A structured subset of Bitcoin Script: spending policies made of keys, time locks, hashes, AND, OR and thresholds, which tools can analyse and compile. <span class="hint">more…</span><div class="more">A policy such as or(pk(A), and(pk(B), older(144))) is compiled to Miniscript and then to Bitcoin Script. Its cost, its correctness and the ways to spend a coin can be checked. Miniscript is BIP 379.</div></div>
 
 <div class="cols twin" style="grid-template-columns: minmax(0,2fr) minmax(0,3fr)">
 <div>
@@ -1429,6 +1626,8 @@ the coin can be spent if
 </div>
 </div>
 
+<div class="apps"><b>Best known for</b> Bitcoin Core's wallet descriptors; the Liana wallet, for inheritance and recovery.</div>
+
 <div class="checked">
 
 **Checked against** an evaluator written from the specification (BIP 379), and a **Bitcoin test chain**: **361 of 361**; of 90 spends sent, the node accepted 16 and refused 74, as the twins say · **both ways**
@@ -1445,15 +1644,15 @@ the coin can be spent if
 
 # Demo · A twin, live
 
-1. **LE2**: the LegalRuleML twin of section 29; **File ▸ Show the Original…**
+1. **LE2**: **File ▸ Open…** the LegalRuleML file of section 29: the translator writes the twin, now
 2. Scenario `unlicensed_trader`, query `obligations`: Alice's two penalties, and **why**
 3. Scenario `licensed_trader`, query `prohibitions`: no answer, and **why not**
-4. **LPS2**: the Drools fire alarm, **Run**, the **Timeline**
+4. **LPS2**: **File ▸ Open…** Daml's `SimpleIou.daml`: its test script is the twin's scenario; **Run**, the **Timeline**
 
-<span class="small">Script: demos/tour_demo.md · backup: the screenshots in demos/shots/</span>
+<span class="small">Script: demos/tour_demo.md · backup: the video demos/videos/demo1_tour.mp4, and the published twins</span>
 
 <!--
-Time: 0:40. Three minutes, no more. Steps 1 to 3 are exercise 1 of the hands-on: the room sees them once, then does them, so go fast.
+Time: 0:40. Three minutes, no more. Steps 1 to 3 are exercise 1 of the hands-on, step 4 is exercise 3: the room sees them once, then does them, so go fast. Both originals are opened as they are, and translated on the spot: nothing is prepared in Logical English. Sign in to both editors before the talk (the translators are for signed-in visitors).
 -->
 
 ---
@@ -1603,13 +1802,13 @@ At 0:57, say: "if you have not started exercise 2, start it now".
 <div>
 
 1. **A LegalRuleML twin** · 6 minutes
-   Open it, read the original, ask *why* and *why not*
+   Open the original: the twin is written on the spot; ask *why* and *why not*
 2. **Break a rule** · 8 minutes
    Remove one condition from section 29, run the tests, and explain which scenarios fail
-3. **If you have time: a Drools twin** in LPS2
-   Run the fire alarm, read the timeline, ask which rule made the alarm go on
+3. **If you have time: a Daml twin** in LPS2
+   Open the IOU contract, run its test script, then let the wrong party transfer it
 
-**More:** sign in, and open a LegalRuleML or Drools file yourself · the same rule in French or German · ask the LE Assistant
+**First:** sign in, with Google or GitHub · **More:** the same rule in French or German · ask the LE Assistant
 
 </div>
 <div class="center">
@@ -1629,13 +1828,15 @@ Common problems to watch for while walking:
 - "No answers": that is the point of why not; click "Why not".
 - Exercise 2: the student deletes the line "and it is not the case that the party holds a credit licence" from rule ps1 (and puts the full stop after "a person"). Misc ▸ Run the Program's Tests… then shows 5 failures, all in scenario licensed_trader: Bob is forbidden, owes the penalties, and is in breach. The other 3 scenarios still pass. Good question for the student: Bob is now both permitted (ps2) and forbidden (ps1) — which rule should win? That is what LegalRuleML's defeasibility (overriding) is for. (Checked again on 1 December 2026 with runTestsFor.)
 - "bob is in breach" appears several times in the failure list: one per violated norm.
-- Exercise 3, in LPS2: the timeline is below the program; scroll.
-- Opening one's own file (File ▸ Open…, Import from Another System…): the translators are free, but the hosted editor asks the visitor to sign in with Google or GitHub first.
+- Exercise 3, in LPS2: the timeline is below the program; scroll. The refused transfer has a cross.
+- Opening the original (File ▸ Open…): the translators are free, but the hosted editors ask the visitor to sign in with Google or GitHub first. A student who cannot sign in, or whose download fails, opens the published twin with the backup link of the lab page.
 -->
 
 ---
 
-# Limitations, and open questions
+<!-- _class: compact -->
+
+# Limitations, and what you can do next
 
 <div class="cols">
 <div>
@@ -1644,18 +1845,18 @@ Common problems to watch for while walking:
 
 - Code in the host language: Java in Drools, Python in OpenFisca, Liquid in Socotra. It stays as **TODO**, with its text
 - Large real models are **preliminary**: Catala, OpenFisca
-- Different defaults: Oracle Intelligent Advisor's *unknown* is read as *false*
+- Different defaults: Oracle Intelligent Advisor's *unknown* is read as *false* (<a href="https://le2.logicalcontracts.com/docs/user/integrations/oia#traps" target="_blank" rel="noopener">why, and what changes ↗</a>)
 - Some twins cannot be published: the source's licence
 
 </div>
 <div>
 
-### Open questions
+### Your next steps
 
-- A twin agrees **on the cases we could run**. Who writes the other cases?
-- Is Logical English readable for lawyers who do not program? Robert's first claim, still to measure
-- Conflicts between rules (exercise 2): defeasibility, in LE itself or in each source
-- A lingua franca needs **other people's** translators too
+- **Open your own rules**: File ▸ Open, in either editor, of a file of any of the 21 systems
+- **Add the cases the twin has not met**: scenarios with expected answers, as in exercise 2
+- **A twin is wrong?** Send us the file (a GitHub issue): we repair the translator, not the twin
+- **Your system is missing?** The translators are open source: <a href="https://github.com/LogicalContractsOrg/LogicalEnglish2/tree/main/migration" target="_blank" rel="noopener">migration/ ↗</a> says what a new one needs
 
 </div>
 </div>
@@ -1689,4 +1890,18 @@ Time: 1:05. Two minutes, then the last slide, then the discussion.
 
 <!--
 Time: 1:07. Then the discussion, with Robert, until 1:20. 1:20 to 1:30 is slack.
+-->
+
+---
+
+# Acknowledgements
+
+<div class="big">
+
+Thanks to **Jacinto Dávila**, for Logical English from its first implementation, and for his work on its editor since.
+
+</div>
+
+<!--
+NAMES TO ADD: about a dozen more people, as Miguel lists them (one line each, or one line for all of them).
 -->

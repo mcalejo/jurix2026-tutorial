@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JURIX 2026 Lab</title>
-<meta name="description" content="The hands-on exercises of the Logical English tutorial at JURIX 2026: a LegalRuleML twin, a rule to break, and a Drools twin.">
+<meta name="description" content="The hands-on exercises of the Logical English tutorial at JURIX 2026: a LegalRuleML twin, a rule to break, and a Daml twin, each written while you wait from the original program.">
 <style>
 :root {
     --navy: #233e73;
@@ -88,9 +88,10 @@ footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 12px;
 no laptop, work with your neighbour. Raise your hand at any time: we walk around the room.</p>
 
 <nav class="toc" aria-label="Exercises">
+    <a href="#start">Sign in</a>
     <a href="#ex1">1 · LegalRuleML</a>
     <a href="#ex2">2 · Break a rule</a>
-    <a href="#ex3">3 · Drools, if you have time</a>
+    <a href="#ex3">3 · Daml, if you have time</a>
     <a href="#more">More</a>
     <a href="#words">Words</a>
 </nav>
@@ -103,45 +104,67 @@ expects, so it is a test. The expected answers of each twin come from the engine
 the other system.
 </div>
 
-<h2 id="ex1">1 · A LegalRuleML twin <span class="time">6 minutes</span></h2>
+<h2 id="start">Before you start: sign in <span class="time">1 minute</span></h2>
+<p>In these exercises you open a program of another system, as it is. A
+<em>translator</em> writes its twin while you wait. The translators are free, but
+the editors use them only for a visitor who has signed in.</p>
+<ol>
+    <li>Open the <a href="https://le2.logicalcontracts.com/editor/index.html" target="_blank" rel="noopener">LE editor</a>.</li>
+    <li>Click <strong>Sign in</strong> at the top right, and sign in with Google or
+        GitHub. One sign-in is enough for the LE editor and for the LPS editor.</li>
+</ol>
+<p class="muted">If you cannot sign in, use the backup link of each exercise. It
+opens the twin that the same translator wrote before the tutorial.</p>
 
+<h2 id="ex1">1 · A LegalRuleML twin <span class="time">6 minutes</span></h2>
 <p>LegalRuleML is the OASIS standard for legal rules in XML. This document comes
 from the LegalRuleML specification: section 29 of the Australian National Consumer
 Credit Protection Act 2009. A person must not engage in a credit activity without a
 credit licence.</p>
-
-<p><a class="open" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/legalruleml/ex5_section29new/ex5_section29new&amp;scenario=unlicensed_trader&amp;query=obligations" target="_blank" rel="noopener">Open the twin in the LE editor</a></p>
-
+<p><a class="open" href="files/ex5-section29new-normal.lrml" download>Download the LegalRuleML file</a></p>
 <ol>
+    <li>In the <a href="https://le2.logicalcontracts.com/editor/index.html" target="_blank" rel="noopener">LE editor</a>,
+        select <strong>File ▸ Open…</strong> and open the file that you downloaded.
+        The translator writes the twin, <code>ex5_section29new.le</code>, in a new tab.
+        A note tells what the translator did.</li>
     <li>Select <strong>File ▸ Show the Original…</strong>. The LegalRuleML file opens.
-        Find <code>lrml:Prohibition</code>. Then find rule <code>ps1</code> in the twin.</li>
-    <li>Make sure that the scenario is <code>unlicensed_trader</code> and the query is
+        Find <code>lrml:Prohibition</code>, and the <code>lrml:Override</code> near
+        the end. Then find rules <code>ps1</code> and <code>ps2</code> in the twin.</li>
+    <li>Select the scenario <code>unlicensed_trader</code> and the query
         <code>obligations</code>. Click <strong>Query</strong>.</li>
     <li>Click the first answer. Read the explanation: which rule and which facts make the answer true?</li>
     <li>Select the scenario <code>licensed_trader</code> and the query
         <code>prohibitions</code>. Click <strong>Query</strong>. There is no answer.</li>
     <li>Click <strong>Why not</strong>. Find the condition that is not true for Bob.</li>
 </ol>
-
+<p class="muted">Backup:
+<a href="https://le2.logicalcontracts.com/editor/index.html?example=migration/legalruleml/ex5_section29new/ex5_section29new&amp;scenario=unlicensed_trader&amp;query=obligations" target="_blank" rel="noopener">the published twin</a>,
+written by the same translator from the same file.</p>
 <details>
 <summary>Answers</summary>
 <ul>
-    <li>Step 2 gives two answers: Alice must pay 200 penalty units, and Alice must pay
+    <li>Step 2: rule <code>ps1</code> of the twin has two parts of the original. The
+        prohibition comes from statement <code>ps1</code>. The condition
+        <code>it is not the case that the party holds a credit licence</code> comes
+        from the <code>Override</code>: statement <code>ps2</code> (a licensee is
+        permitted) overrides <code>ps1</code>.</li>
+    <li>Step 3 gives two answers: Alice must pay 200 penalty units, and Alice must pay
         2000 civil penalty units.</li>
-    <li>Step 3: rule <code>reparation_1_1</code> gives the 200 penalty units. Its
-        condition is that Alice violates the prohibition of rule <code>ps1</code>:
-        Alice is a person, Alice has no credit licence, and Alice engages in a credit activity.</li>
-    <li>Step 5: the condition that fails is
+    <li>Step 4: rule <code>reparation_1_1</code> gives the 200 penalty units. It comes
+        from the <code>ReparationStatement</code> of the original. Its condition is that
+        Alice violates the prohibition of rule <code>ps1</code>: Alice is a person,
+        Alice has no credit licence, and Alice engages in a credit activity.</li>
+    <li>Step 6: the condition that fails is
         <code>it is not the case that bob holds a credit licence</code>. Bob holds a licence.
         That is section 29(2): the prohibition does not apply to a licensee.</li>
+    <li>The scenarios are not in the LegalRuleML file. The translator wrote them, and
+        it checked their expected answers with SPINdle, a reasoner for defeasible logic.</li>
 </ul>
 </details>
 
 <h2 id="ex2">2 · Break a rule <span class="time">8 minutes</span></h2>
-
-<p>Stay in the LegalRuleML twin of exercise 1. You change a rule, and the
-scenarios tell you what you changed.</p>
-
+<p>Stay in the twin of exercise 1. You change a rule, and the scenarios tell you what
+you changed.</p>
 <ol>
     <li>Find rule <code>ps1</code>. Delete its last condition:
 <pre><code>rule ps1:
@@ -155,7 +178,6 @@ a party is forbidden that the party engages in a credit activity if
         Then ask <code>prohibitions</code>. What is strange?</li>
     <li>Put the condition back. Run the tests again: all of them must pass.</li>
 </ol>
-
 <details>
 <summary>Answers</summary>
 <ul>
@@ -165,60 +187,61 @@ a party is forbidden that the party engages in a credit activity if
         nobody in them holds a licence, so the deleted condition was true for each of them.</li>
     <li>Step 4: Bob is permitted (rule <code>ps2</code>) <em>and</em> forbidden (the changed
         rule <code>ps1</code>) to engage in a credit activity. Two rules are in conflict.
-        LegalRuleML can say which rule wins (defeasible rules, with an order between
-        them). The original text avoids the conflict with the exception in section 29(2).</li>
+        In the original, the <code>Override</code> says which rule wins. The deleted
+        condition was the twin's form of that <code>Override</code>.</li>
     <li>The lesson: a scenario with its expected answers is a test. A small change to a rule
         shows at once where its answers change.</li>
 </ul>
 </details>
 
-<h2 id="ex3">3 · A Drools twin <span class="time">if you have time</span></h2>
-
-<p>Drools is a rule engine for Java. Its rules change a <em>working memory</em>, a
-store of facts. In the twin, the facts are states of the world, and each change is an
-event. This twin is written for LPS (Logic Production Systems), the extension of
-Logical English for events and actions in time.</p>
-
-<p><a class="open" href="https://lps2.logicalcontracts.com/ide?example=migration/drools/fire_alarm/fire_alarm.le" target="_blank" rel="noopener">Open the fire alarm in the LPS editor</a></p>
-
+<h2 id="ex3">3 · A Daml twin <span class="time">if you have time</span></h2>
+<p>Daml is the smart-contract language of the Canton Network. A Daml contract has
+<em>signatories</em>, who create it, and <em>choices</em>, which a named party can
+exercise. This file is a contract for an IOU (a promise to pay), with a test script.
+The twin is written for LPS (Logic Production Systems), the extension of Logical
+English for events and actions in time.</p>
+<p><a class="open" href="files/SimpleIou.daml" download>Download the Daml file</a></p>
 <ol>
-    <li>Read the rule under the comment <code>Rule "RaiseAlarm"</code>. Then select
-        <strong>View ▸ The original this was converted from</strong> and find the same
-        rule in the Drools file.</li>
-    <li>Click <strong>Run</strong>.</li>
-    <li>On the <strong>Timeline</strong>, find the cycle where the fires start, and the
-        cycle where the alarm goes on.</li>
-    <li>Right-click the event <em>an alarm goes on</em>. Which rule made it happen?</li>
-    <li>Read the comment above the scenario <code>driver</code>. It gives the facts that
-        Drools had at the end. Compare them with the last state of the twin.</li>
+    <li>In the <a href="https://lps2.logicalcontracts.com/ide" target="_blank" rel="noopener">LPS editor</a>,
+        select <strong>File ▸ Open…</strong> and open <code>SimpleIou.daml</code>. The
+        translator writes the twin, <code>simpleiou.le</code>.</li>
+    <li>Select <strong>View ▸ The original this was converted from</strong>. In the
+        choice <code>Transfer</code>, find <code>controller owner</code>. Then, in the
+        twin, find the sentence that says the same:
+        <code>it must not be true that a party exercises transfer … and the party is
+        different from the second owner</code>.</li>
+    <li>Find the scenario <code>test_iou</code> in the twin. It is the Daml script
+        <code>test_iou</code> of the original. Click <strong>Run</strong>.</li>
+    <li>On the <strong>Timeline</strong>, find who owns the IOU after each cycle.</li>
+    <li>In the last line of the scenario, change <code>bob exercises transfer</code> to
+        <code>alice exercises transfer</code>. Click <strong>Run</strong> again. What
+        happens to the transfer, and who owns the IOU at the end?</li>
 </ol>
-
+<p class="muted">Backup:
+<a href="https://lps2.logicalcontracts.com/ide?example=migration/daml/simple_iou/simple_iou.le" target="_blank" rel="noopener">the published twin</a>,
+written by the same translator from the same file.</p>
 <details>
 <summary>Answers</summary>
 <ul>
-    <li>Step 3: the fires start at cycle 11. At cycle 12 the sprinklers turn on and the
-        alarm goes on. The fires are put out at cycle 21, and at cycle 22 the sprinklers
-        turn off and the alarm goes off.</li>
-    <li>Step 4: the twin of the Drools rule <code>RaiseAlarm</code>: there is a fire in a
-        room, and no alarm is on.</li>
-    <li>Step 5: at the end, Drools has the four rooms and the four sprinklers, and no fire
-        and no alarm. The twin ends in the same state.</li>
-    <li>The rules that only print text in Java are not translated. They stay in the twin
-        as <code>TODO</code> comments, with their Java.</li>
+    <li>Step 4: at cycle 2, Dora creates the IOU <code>iou</code> of 100 USD for Alice.
+        At cycle 3, Alice transfers it to Bob: <code>iou</code> ends and <code>iou2</code>,
+        owned by Bob, starts. At cycle 4, Bob transfers it to Charlie (<code>c1</code>).</li>
+    <li>Step 5: the transfer at cycle 4 is refused, and the Timeline shows it with a
+        cross. Alice no longer owns <code>iou2</code>: only its owner, Bob, can transfer
+        it. Bob still owns the IOU at the end. Daml refuses the same command, because
+        the controller of <code>Transfer</code> is the owner.</li>
+    <li>The test script of the original became the scenario of the twin. The translator
+        checks the twin against Daml's own ledger, on these scripts.</li>
 </ul>
 </details>
 
 <h2 id="more">More, if you finish early</h2>
 
 <ul>
-    <li><strong>Open a file of another system yourself.</strong> Download the
-        <a href="https://raw.githubusercontent.com/LogicalContractsOrg/LogicalEnglish2/main/examples/migration/legalruleml/ex5_section29new/sources/ex5-section29new-normal.lrml">LegalRuleML file</a>
-        or the
-        <a href="https://raw.githubusercontent.com/LogicalContractsOrg/lps2/main/examples/migration/drools/discount/sources/discount.drl">Drools discount rules</a>.
-        In the LE editor, select <strong>File ▸ Open…</strong> and open the file. The
-        translator writes the twin. <span class="muted">The translators are free, but the
-        editor first asks you to sign in, with Google or GitHub. The translators are open
-        source: the folder <code>migration/</code> of
+    <li><strong>Open another original.</strong> Download a
+        <a href="https://raw.githubusercontent.com/LogicalContractsOrg/LogicalEnglish2/main/examples/migration/catala/section_132/sources/us_tax_code/section_132.catala_en">Catala section of the US tax code</a>,
+        and open it with <strong>File ▸ Open…</strong> in the LE editor. <span class="muted">The
+        translators are open source: the folder <code>migration/</code> of
         <a href="https://github.com/LogicalContractsOrg/LogicalEnglish2/tree/main/migration">LogicalEnglish2</a>.</span></li>
     <li><strong>Other twins.</strong> In the LE editor, select <strong>File ▸ Open example
         from server…</strong> and look in the folder <code>migration</code>: Blawx, Catala,
