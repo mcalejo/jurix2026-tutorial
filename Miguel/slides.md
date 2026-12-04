@@ -5,7 +5,7 @@ paginate: true
 html: true
 size: 16:9
 title: The practical part — a tour, writing rules, hands-on
-author: Miguel Calejo, Logical Contracts
+author: Miguel Calejo, AINexus and Logical Contracts
 footer: 'Logical English as a Lingua Franca · JURIX 2026 tutorial · Toulouse, 8 December 2026'
 ---
 
@@ -40,7 +40,7 @@ footer: 'Logical English as a Lingua Franca · JURIX 2026 tutorial · Toulouse, 
 # Twenty-one rule systems, one readable language
 ## A tour, writing rules from ordinary language, and hands-on
 
-Miguel Calejo · Logical Contracts
+Miguel Calejo · AINexus and Logical Contracts
 JURIX 2026 tutorial · Toulouse · 8 December 2026
 
 <!--
@@ -216,7 +216,7 @@ Open source: the folder migration/ of LogicalEnglish2 (and Deploy as Solidity, t
 
 </div>
 
-<div class="maplink">All these languages, as well as LE and LE for LPS, share some concepts... Map of the 21 systems: <a href="https://le2.logicalcontracts.com/docs/user/integrations/systems-map.html">le2.logicalcontracts.com/docs/user/integrations/systems-map.html ↗</a></div>
+<div class="maplink">All these languages, as well as LE and LE for LPS, share some concepts... Map of the 21 systems: <a href="https://le2.logicalcontracts.com/docs/user/integrations/systems-map.html" target="_blank" rel="noopener">le2.logicalcontracts.com/docs/user/integrations/systems-map.html ↗</a></div>
 
 <!--
 Twenty-one, counting PolicyEngine and OpenFisca as one, and s(CASP) and Prolog as one: the rows of the Migration Gallery (le2.logicalcontracts.com, Help ▸ the Migration Gallery; docs/user/integrations/gallery.md).
