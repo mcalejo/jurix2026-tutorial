@@ -214,3 +214,7 @@ section.compact h3 { margin-top: 2px; }
 
 /* The source of the original, and the twin to open, beside the Documentation link */
 section.sys h1 a.doc.src { font-size: 15px; margin-left: 6px; padding: 1px 8px; }
+section.compact .big { font-size: 28px; }
+/* The last slide: the addresses and thanks across the whole width, under the columns */
+.footnote-wide { margin-top: 14px; line-height: 1.35; }
+.footnote-wide p { margin: 0 0 4px 0; }

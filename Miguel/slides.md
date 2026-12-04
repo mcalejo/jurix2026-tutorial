@@ -89,9 +89,9 @@ Time: 0:30. The address assumes GitHub Pages on the tutorial repository (see REA
 
 <!-- _class: divider -->
 
-# 0 · LE and LPS enhancements
+# 0 · Other LE and LPS features
 
-What is new since the basics in Robert's part: in the language, and in the editors
+Not covered so far: language, IDE
 
 <!--
 Time: 0:31. Two slides, one minute in all: say what exists and where it is documented, do not demonstrate. Robert showed the core: rules as beliefs, negation as failure, variables with "a" and "the", and the three kinds of goals of LPS.
@@ -99,18 +99,18 @@ Time: 0:31. Two slides, one minute in all: say what exists and where it is docum
 
 ---
 
-# The language: the few additions that matter most
+# The language 
 
 <div class="dense">
 
-| Addition | What it says | Example |
+| Feature | What | Example |
 |---|---|---|
 | **Provenance** | Each rule names the text it comes from; explanations quote it | `rule ps1 with provenance the Act at section 29:` |
 | **Included resources** | A program uses other programs, shipped libraries (dates and periods, rounding, lists, text), Prolog files, and scenarios kept elsewhere | `the knowledge base tax includes these resources: lib/temporal.` |
 | **Scenarios as tests** | A scenario states facts; its expected answers make it a test that runs on every change | `q expects answers ["…"].` |
-| **Regulatory constructs** | Obligations, prohibitions and permissions; `otherwise` cascades; decision tables | `a party is obliged that …` |
-| **Constants and functions** | Names for fixed values; templates that compute one value | `the constants are:` · `the functions are:` |
-| **Six languages** | The keywords in English, Portuguese, Spanish, French, Italian and German | `the target language is: prolog.` |
+| **Regulatory constructs** | Library with obligations, prohibitions and permissions; `otherwise` cascades; decision tables | `a party is obliged that …` |
+| **Constants and functions** | Names for fixed values; templates for functional notation | `the constants are:` · `the functions are:` |
+| **Five more languages** | Portuguese, Spanish, French, Italian and German | `la langue cible est : prolog.` |
 
 </div>
 
@@ -126,7 +126,7 @@ The shipped libraries: temporal (dates and periods), rounding, lists, text, math
 
 <!-- _class: compact -->
 
-# The editors: what Robert's part did not show
+# The IDE
 
 <div class="cols">
 <div>
@@ -136,8 +136,8 @@ The shipped libraries: temporal (dates and periods), rounding, lists, text, math
 - **Explanations** of every answer, and **Why not** for a query with no answer
 - **What if**: scenario variations, and **Flip**: the smallest change that changes the answer
 - **Case searches**: every case the rules allow, not only the scenarios
-- **Radial Tree** of a query, and the **Proof Game**, a proof built by hand
-- **Assistants** (a language model): from a text to LE, and facts written in English
+- **Radial Tree** of a query, and the **Proof Game**, a proof built by the user
+- **Assistants** (a language model): from a text to LE; write facts in English
 - **Test report**, readable documents, and **File ▸ Open** of 21 other systems
 
 </div>
@@ -167,7 +167,7 @@ The exercises use only a few of these: the test report (exercise 2) and the time
 
 # 1 · A tour of twenty-one rule systems, in five families
 
-For each system: a real program, its Logical English twin, and how we checked the twin
+For each system: a real program fragment and its Logical English twin
 
 <!--
 Time: 0:32. This part ends at 0:43.
@@ -177,19 +177,22 @@ The pace is fast on purpose. The slides stay online, and the Migration Gallery h
 
 ---
 
-# How to read the tour
+<!-- _class: compact -->
+
+# Briefing for our speedy tour
 
 <div class="big">
 
-A **twin** is the translation of a program of another system into Logical English (LE), or into LE for LPS when the program changes a state over time.
+A **twin** is the translation of a program of another system into Logical English (LE), or into LE for LPS, when the program deals with state changes over time.
 
 </div>
 
-- A **translator** writes each twin: a program, not a language model. The same input gives the same twin
-- What it cannot translate stays in the twin as a **TODO** comment, with the source text
-- The twin carries **scenarios** with the answers of the **source system's own engine**. A scenario is a set of facts; its expected answers make it a test
-- **File ▸ Show the Original…** shows the source beside the twin
-- **New:** the translators are **open source** (Apache 2.0) since November
+- A **translator** writes each twin: it is a deterministic program, NOT a language model. The same original input gives the same LE/LPS twin
+- What it cannot translate goes to the twin as a **TODO** comment, with the source text
+- The twin carries **scenarios**, plus queries and their expected answers from the **source system's own engine**. Scenarios are sets of facts; a query with its expected answers is a test
+- **File ▸ Show the Original…** shows the source from where our twin was translated
+- **IMPORTANT**: we have yet no formal proofs of equivalence (twin = translation(original)...)...BUT we have test suite compliance on all.
+- **ANNOUNCEMENT:** all LE and LE for LPS translators are now **open source** (Apache 2.0), since November
 
 <!--
 The key word is "checked". We do not claim that a twin is right because it reads well. We claim that it gives the same answers as the source system, on the cases we could run, and we say how many.
@@ -203,7 +206,7 @@ Open source: the folder migration/ of LogicalEnglish2 (and Deploy as Solidity, t
 
 <div class="dense">
 
-| Family | Systems | Twin in |
+| Family | Systems | Twin will be translated from: |
 |---|---|---|
 | **Legal and academic formalisms** | LegalRuleML · s(CASP) and Prolog · Blawx · Epilog · L4 · LOMO | LE (L4 contracts, Epilog games: LPS) |
 | **Rules as Code** for statutes, taxes, benefits | Axiom RuleSpec · PolicyEngine and OpenFisca · Catala · RUML | LE |
@@ -213,7 +216,7 @@ Open source: the folder migration/ of LogicalEnglish2 (and Deploy as Solidity, t
 
 </div>
 
-<div class="maplink">The concepts the 21 systems share, as a map: <a href="https://le2.logicalcontracts.com/docs/user/integrations/systems-map.html">le2.logicalcontracts.com/docs/user/integrations/systems-map.html ↗</a></div>
+<div class="maplink">All these languages, as well as LE and LE for LPS, share some concepts... Map of the 21 systems: <a href="https://le2.logicalcontracts.com/docs/user/integrations/systems-map.html">le2.logicalcontracts.com/docs/user/integrations/systems-map.html ↗</a></div>
 
 <!--
 Twenty-one, counting PolicyEngine and OpenFisca as one, and s(CASP) and Prolog as one: the rows of the Migration Gallery (le2.logicalcontracts.com, Help ▸ the Migration Gallery; docs/user/integrations/gallery.md).
@@ -698,7 +701,7 @@ Every value has dated versions (effective_from) and a source; the twin keeps the
 
 <!-- _class: sys -->
 
-# PolicyEngine and OpenFisca <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/openfisca" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/openfisca/country-template/blob/9877d0f514c13a616333bbbbd9e7e2886807e985/openfisca_country_template/variables/taxes.py" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/catala/al_locatif/al_locatif" target="_blank" rel="noopener" title="A related public example: Catala al_locatif (related) (this twin is private)">Related example ↗</a>
+# PolicyEngine and OpenFisca <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/openfisca" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/openfisca/country-template/blob/9877d0f514c13a616333bbbbd9e7e2886807e985/openfisca_country_template/variables/taxes.py" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/catala/prestations_familiales/prestations_familiales" target="_blank" rel="noopener" title="A related public example: the Catala twin of the French family benefits (the twins of OpenFisca and PolicyEngine are private)">Related example ↗</a>
 
 <div class="sub"><span class="fam">8 of 21 · Rules as Code</span> income tax in the country template</div>
 
@@ -1041,7 +1044,7 @@ A decision table stays a table in LE, with its hit policy ("with all matches" fo
 
 <!-- _class: sys -->
 
-# Oracle Intelligent Advisor <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/oia" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/NixonS24/Oracle-Policy-Modeling/blob/e61728248bbcddd4d10a3b63ce2b13aa3d587453/IT_Law_Assignment_Final_Submission/GST_AT_SETTLEMENT/Rules/System/Purchaser_Liability.docx" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=regulatory/dfe_funding/dfe_16_19_funding&amp;scenario=full_time&amp;query=OnProgPayment" target="_blank" rel="noopener" title="A related public example: dfe_16_19_funding (not a twin) (this twin is private)">Related example ↗</a>
+# Oracle Intelligent Advisor <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/oia" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/NixonS24/Oracle-Policy-Modeling/blob/e61728248bbcddd4d10a3b63ce2b13aa3d587453/IT_Law_Assignment_Final_Submission/GST_AT_SETTLEMENT/Rules/System/Purchaser_Liability.docx" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=domains/tax/gst" target="_blank" rel="noopener" title="A related public example: who must register for the Australian GST, written in Logical English (not a twin; the OIA twins are private)">Related example ↗</a>
 
 <div class="sub"><span class="fam">13 of 21 · Decision management</span> GST at the settlement of an Australian home sale</div>
 
@@ -1106,7 +1109,7 @@ OIA rules are written in Word in the words of the policy; the Word levels become
 
 <!-- _class: sys -->
 
-# Excel workbooks <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/spreadsheets" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://www.cms.gov/files/document/2025-mlr-calculator.xlsm" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/spreadsheet/cms_mlr/cms_mlr" target="_blank" rel="noopener" title="Open the twin in the editor: cms_mlr">Twin ↗</a>
+# Excel workbooks <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/spreadsheets" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://www.cms.gov/files/document/2025-mlr-calculator.xlsm" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/spreadsheet/cms_mlr_preliminary/cms_mlr_preliminary" target="_blank" rel="noopener" title="Open the twin in the editor: the preliminary MLR of the CMS workbook (the full twin, cms_mlr, takes minutes to load)">Twin ↗</a>
 
 <div class="sub"><span class="fam">14 of 21 · Decision management</span> the US Medical Loss Ratio rebate calculator</div>
 
@@ -1161,6 +1164,7 @@ the 2 health insurance coverage individual 1 preliminary mlr
 
 <!--
 The names of the twin come from the labels of the rows and columns: they read awkwardly, but each one is a place in the workbook. Six of the seven workbooks state no licence: their twins are private.
+The Twin link opens cms_mlr_preliminary: the same workbook, translated only as far as the preliminary MLR (columns C and D), so that it loads in about a second. The twin of the whole workbook, cms_mlr, takes minutes to load.
 -->
 
 ---
@@ -1846,12 +1850,12 @@ Common problems to watch for while walking:
 - Code in the host language: Java in Drools, Python in OpenFisca, Liquid in Socotra. It stays as **TODO**, with its text
 - Large real models are **preliminary**: Catala, OpenFisca
 - Different defaults: Oracle Intelligent Advisor's *unknown* is read as *false* (<a href="https://le2.logicalcontracts.com/docs/user/integrations/oia#traps" target="_blank" rel="noopener">why, and what changes ↗</a>)
-- Some twins cannot be published: the source's licence
+- Some twins cannot be published: licensing
 
 </div>
 <div>
 
-### Your next steps
+### Next steps
 
 - **Open your own rules**: File ▸ Open, in either editor, of a file of any of the 21 systems
 - **Add the cases the twin has not met**: scenarios with expected answers, as in exercise 2
@@ -1867,17 +1871,15 @@ Time: 1:05. Two minutes, then the last slide, then the discussion.
 
 ---
 
-# What to take home
+# Conclusion
 
 <div class="cols wide-left">
 <div>
 
-- **Twenty-one systems, five families**, one readable language between them
-- Each twin is **checked** against the source system, and keeps the source beside it
-- A language model **drafts**; the engine and **your scenarios** decide
-- All of it runs in a browser, **open source** under the Apache 2.0 licence, **translators included**
-
-<span class="small">le2.logicalcontracts.com · lps2.logicalcontracts.com · github.com/LogicalContractsOrg · the Migration Gallery: Help menu of LE2</span>
+- **Twenty-one systems of five families**, one readable language between them
+- Each twin is **checked** against the source system engine, and keeps the source text provenance
+- Language model **assistants** for drafting and validating LE.
+- Can also run in a browser; **open source**, Apache 2.0 - **translators included**
 
 </div>
 <div class="center">
@@ -1888,20 +1890,14 @@ Time: 1:05. Two minutes, then the last slide, then the discussion.
 </div>
 </div>
 
-<!--
-Time: 1:07. Then the discussion, with Robert, until 1:20. 1:20 to 1:30 is slack.
--->
+<div class="small footnote-wide">
 
----
+le2.logicalcontracts.com · lps2.logicalcontracts.com · github.com/LogicalContractsOrg
 
-# Acknowledgements
-
-<div class="big">
-
-Thanks to **Jacinto Dávila**, for Logical English from its first implementation, and for his work on its editor since.
+Special thanks to Jacinto Dávila, Fariba Sadri, Galileu Sartor, Andrew Noble, Bruce Mennell, Akber Datoo, John Cummins. [History](https://le2.logicalcontracts.com/docs/user/history).
 
 </div>
 
 <!--
-NAMES TO ADD: about a dozen more people, as Miguel lists them (one line each, or one line for all of them).
+Time: 1:07. Then the discussion, with Robert, until 1:20. 1:20 to 1:30 is slack.
 -->
