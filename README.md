@@ -53,7 +53,7 @@ By showing how different rule languages can be translated into a common controll
 
 | Time | Part | Who | Materials |
 |---|---|---|---|
-| 0:00 | **Logical English as a lingua franca for goals and beliefs.** Belief rules (logic programs) and goal rules (Logic Production Systems); the London Underground emergency notice in LE and in LPS, live; abductive logic programming and conditional answers; three kinds of goals | Robert Kowalski | [slides](https://docs.google.com/presentation/d/1SAB8fGQM-WktzDI32dR6UQO2j7laS7O-BPNvtB1gfCQ/edit?usp=sharing) [Powerpoint](Bob/LEandLPS.pptx) (handcrafted) |
+| 0:00 | **Logical English as a lingua franca for goals and beliefs.** Belief rules (logic programs) and goal rules (Logic Production Systems); the London Underground emergency notice in LE and in LPS, live; abductive logic programming and conditional answers; three kinds of goals | Robert Kowalski | [Slides](https://docs.google.com/presentation/d/1SAB8fGQM-WktzDI32dR6UQO2j7laS7O-BPNvtB1gfCQ/edit?usp=sharing); [Powerpoint](Bob/LEandLPS.pptx) (handcrafted) |
 | 0:30 | **A tour of twenty-one rule systems, in five families**, with a live demonstration | Miguel Calejo | [slides](Miguel/slides.html) (with Claude Code) |
 | 0:43 | **Writing rules from ordinary language**, live; Logical English in six languages | Miguel Calejo | |
 | 0:50 | **Hands-on**, 15 minutes | both, in the room | [the lab page](Miguel/lab/index.html) |
@@ -83,7 +83,7 @@ Researchers in artificial intelligence and law, legal knowledge engineers, Rules
 - **Logic Production Systems**: events, fluents, causal laws and a timeline, with its own web editor. Open source under the Apache 2.0 licence, at [github.com/LogicalContractsOrg/lps2](https://github.com/LogicalContractsOrg/lps2), and free to use online at [lps2.logicalcontracts.com](https://lps2.logicalcontracts.com).
 - **The public examples**: the translated programs whose sources may be shared, among them LegalRuleML, s(CASP) and Prolog, Blawx, Epilog, L4, LOMO, Axiom RuleSpec, Catala, RUML, DMN, Drools, Oracle Insurance Policy Administration, Ponens, Solidity, Daml and Bitcoin Miniscript. Each comes with its original text, scenarios and expected answers. They are among the examples supplied with the two editors. The twins of sources whose licence does not allow a changed copy to be published (OpenFisca and PolicyEngine, Oracle Intelligent Advisor projects, Socotra, the Digital Regulatory Reporting rules) are shown on the slides only.
 - **The translators**: open source since November 2026, under the Apache 2.0 licence, in the folder `migration/` of Logical English 2 (and in LPS2 for Solidity and Drools). On the two websites they are free for anyone who signs in with a Google or GitHub account: attendees can open a file of any of the twenty-one systems, during and after the session.
-- **Slides and exercise sheet**: [Robert Kowalski's slides](https://docs.google.com/presentation/d/1SAB8fGQM-WktzDI32dR6UQO2j7laS7O-BPNvtB1gfCQ/edit?usp=sharing) [Powerpoint](Bob/LEandLPS.pptx); [Miguel Calejo's slides](Miguel/slides.html), and [the lab page](Miguel/lab/index.html), with the exercises and their answers.
+- **Slides and exercise sheet**: [Robert Kowalski's slides](https://docs.google.com/presentation/d/1SAB8fGQM-WktzDI32dR6UQO2j7laS7O-BPNvtB1gfCQ/edit?usp=sharing); [Powerpoint version](Bob/LEandLPS.pptx); [Miguel Calejo's slides](Miguel/slides.html), and [the lab page](Miguel/lab/index.html), with the exercises and their answers.
 
 ## Reading list
 
