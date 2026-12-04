@@ -16,7 +16,7 @@ The clock is the tutorial's clock. The last 10 minutes are slack, on purpose.
 | 0:32 | **The tour**: twenty-one systems, one slide each, then a 3-minute live demo (a LegalRuleML document opened and translated in LE2, Daml's IOU contract in LPS2) | 6–31 |
 | 0:43 | **Writing rules from ordinary language**: propose, check, decide; a 4-minute live demo with EU 261 Article 7(1) (the French version prepared, not live); the six languages | 32–35 |
 | 0:50 | **Hands-on**: two exercises and one optional, 15 minutes; the exercises slide stays on the screen | 36–37 |
-| 1:05 | Limitations and next steps; what to take home; acknowledgements | 38–40 |
+| 1:05 | Limitations and next steps; what to take home, with acknowledgements | 38–39 |
 | 1:08 | Discussion, with Robert | — |
 | 1:20 | Slack: 10 minutes, not planned | — |
 

@@ -5,8 +5,8 @@ A 90-minute spotlight tutorial at [JURIX 2026](https://www.irit.fr/jurix2026/), 
 
 | | |
 |---|---|
-| **When** | Tuesday 8 December 2026, the workshop and tutorial day of JURIX 2026. The time slot will be announced here. |
-| **Where** | Toulouse, France, in person. The room will be announced here. |
+| **When** | Tuesday 8 December 2026, the workshop and tutorial day of JURIX 2026: 15:50 to 17:25 (the fourth session). |
+| **Where** | Toulouse, France, in person, room ME302. |
 | **Length** | 90 minutes |
 | **Registration** | Through the [JURIX 2026 conference registration](https://www.irit.fr/jurix2026/). |
 
@@ -45,7 +45,7 @@ By showing how different rule languages can be translated into a common controll
 |**Logic Production Systems.** Events, fluents (facts that change over time), causal laws, constraints, and the timeline. |
 |**A tour of  sixteen rule languages, in  five families**, live. *Legal and academic formalisms:* LegalRuleML, s(CASP) and Prolog, Blawx, Epilog, L4. *Rules as Code for statutes, taxes and benefits:* Axiom RuleSpec, PolicyEngine and OpenFisca, Catala. *Decision management and business rules:* Drools rule files and their decision tables, Oracle Intelligent Advisor. *Industry configurations and financial regulation:* Socotra, Oracle Insurance Policy Administration, and Rune, the language of the derivatives industry's Digital Regulatory Reporting rules. *Ledgers and contracts:* Solidity, Daml, Bitcoin Miniscript. For each language: an example in the language and a translation of the example into LE, together with documentation about how the translation was checked.|
 |**Writing rules from ordinary language.** Drafting LE and LPS from English or French text with a language model assistant: a three step procedure during which the language model proposes, the engine checks, and the scenarios decide. Variants of LE in four other natural languages, French, Portuguese, Spanish and Italian.|
-|**Hands-on.**  During which attendees open a LegalRuleML file and a Drools rule file in the browser editor, run the translation, ask *why* and *why not*, and change a rule until a scenario fails.|
+|**Hands-on.**  During which attendees open a LegalRuleML file in the browser editor, run the translation, ask *why* and *why not*, and change a rule until a scenario fails; then, if there is time, run a Daml contract as events in time in the LPS editor.|
 |**Limitations**, what does not translate, open questions, and discussion.|
 
 ## ...and the Actual Programme
@@ -56,7 +56,7 @@ By showing how different rule languages can be translated into a common controll
 | 0:30 | **A tour of twenty-one rule systems, in five families**, with a live demonstration | Miguel Calejo | [slides](Miguel/slides.html) (with Claude Code) |
 | 0:43 | **Writing rules from ordinary language**, live; Logical English in six languages | Miguel Calejo | |
 | 0:50 | **Hands-on**, 15 minutes | both, in the room | [the lab page](Miguel/lab/index.html) |
-| 1:05 | **Limitations and open questions** | Miguel Calejo | |
+| 1:05 | **Limitations, and what you can do next** | Miguel Calejo | |
 | 1:08 | **Discussion** | both | |
 | 1:20 | Ten minutes of slack | | |
 
