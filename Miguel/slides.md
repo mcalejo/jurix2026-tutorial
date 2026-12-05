@@ -1403,19 +1403,18 @@ Rune is the language of the Common Domain Model (FINOS) and of ISDA's Digital Re
 ### The twin, in Logical English for LPS
 
 ```
-step a step meets "an earlier step is a UserApproval"
+step S1 meets "an earlier step is a UserApproval"
         at a time if
-    step a second step has ended at the time
-    and the second step < the step
-    and step the second step was a UserApproval at the time.
+    step S2 has ended at the time
+    and S2 < S1
+    and step S2 was a UserApproval at the time.
 
 % approval_before_deploy (error): G(Deploy → P UserApproval)
-when step a step ends
-    and step the step was a Deploy
-    and it is not the case that step the step meets
+when step S1 ends
+    and step S1 was a Deploy
+    and it is not the case that step S1 meets
         "an earlier step is a UserApproval"
-then the policy approval_before_deploy is broken at step
-        the step.
+then the policy approval_before_deploy is broken at step S1.
 ```
 
 </div>
@@ -1430,7 +1429,7 @@ then the policy approval_before_deploy is broken at step
 </div>
 
 <!--
-Ponens policies are temporal formulas over the trace of an agent's session: G = always, P = previously. The packs follow ESMA, NIST, IOSCO texts. A good bridge to Robert's goal rules: a policy on a trace is a constraint over time.
+Ponens policies are temporal formulas over the trace of an agent's session: G = always, P = previously. The packs follow ESMA, NIST, IOSCO texts. A good bridge to Robert's goal rules: a policy on a trace is a constraint over time. S1 and S2 are variables: in LE a short name in capitals is a variable, so the steps (facts: step 3 was a Deploy) are numbers and the rules read like the formula.
 -->
 
 ---
@@ -1736,7 +1735,7 @@ The tools in LE2: the LE Assistant (bottom panel), Write it in English (Scenario
 3. **Misc ▸ Run the Program's Tests…** — then change 1 500 km to 1 501 km in a scenario
 4. The same article **in French**, drafted this morning, in **Français Logique**
 
-<span class="small">Script and texts: demos/writing_demo.md · compare with the example `regulatory/eu261_integration`</span>
+<span class="small">Script and texts: demos/writing_demo.md · compare with the example `regulatory/eu261_integration` · <a href="demos/videos/demo2_writing.mp4" target="_blank" rel="noopener" title="The silent backup video of this demo">backup video</a></span>
 
 <!--
 Time: 0:44. Four minutes. Step 4 is not live: open demos/eu261_drafted_fr.le, show the first sentence and run its tests (30 seconds).
