@@ -1894,7 +1894,7 @@ Time: 1:05. Two minutes, then the last slide, then the discussion.
 
 le2.logicalcontracts.com · lps2.logicalcontracts.com · github.com/LogicalContractsOrg
 
-Special thanks to Jacinto Dávila, Fariba Sadri, Galileu Sartor, Andrew Noble, Bruce Mennell, Akber Datoo, John Cummins. [History](https://le2.logicalcontracts.com/docs/user/history).
+Special thanks to Jacinto Dávila, Fariba Sadri, Galileo Sartor, Andrew Noble, Bruce Mennell, Akber Datoo, John Cummins. [History](https://le2.logicalcontracts.com/docs/user/history).
 
 </div>
 
