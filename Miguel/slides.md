@@ -1728,7 +1728,7 @@ The tools in LE2: the LE Assistant (bottom panel), Write it in English (Scenario
 
 # Demo · From a regulation to a tested program
 
-**EU Regulation 261/2004, Article 7(1)**: compensation for a cancelled flight
+<div class="copyable"><strong>EU Regulation 261/2004, Article 7(1)</strong>: compensation for a cancelled flight <span class="hint">⧉ copy</span><div class="more"><div class="more-head"><span>The request and the article, ready to paste into the LE Assistant</span><button type="button" class="copy-btn">Copy</button></div><pre class="copy-text">Write Logical English for this article. Use the templates "the distance of a flight is a number km", "a flight is intra-Community" and "a passenger is entitled to compensation of an amount for a flight". Add one scenario for each of the bands (a), (b) and (c), and one for an intra-Community flight of 4 000 km, with the answers the article gives.&#10;&#10;Regulation (EC) No 261/2004 of the European Parliament and of the Council of 11 February 2004, Article 7 (Right to compensation), paragraph 1.&#10;&#10;1. Where reference is made to this Article, passengers shall receive compensation amounting to:&#10;(a) EUR 250 for all flights of 1 500 kilometres or less;&#10;(b) EUR 400 for all intra-Community flights of more than 1 500 kilometres, and for all other flights between 1 500 and 3 500 kilometres;&#10;(c) EUR 600 for all flights not falling under (a) or (b).</pre></div></div>
 
 1. Paste the article into the **LE Assistant**: *write the rules, and one scenario for each band*
 2. Read the draft; the verifier's messages; the model's corrections
@@ -1736,6 +1736,30 @@ The tools in LE2: the LE Assistant (bottom panel), Write it in English (Scenario
 4. The same article **in French**, drafted this morning, in **Français Logique**
 
 <span class="small">Script and texts: demos/writing_demo.md · compare with the example `regulatory/eu261_integration` · <a href="demos/videos/demo2_writing.mp4" target="_blank" rel="noopener" title="The silent backup video of this demo">backup video</a></span>
+
+<script>
+/* The Copy button of the hidden panel (hover the line of the regulation): the request and the
+   article, ready to paste into the LE Assistant. The clipboard API needs a secure context;
+   a page opened from a file may not be one, so the older copy command is the fallback. */
+(function () {
+  if (window.__jurixCopy) return; window.__jurixCopy = true;
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.copy-btn');
+    if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var text = b.closest('.more').querySelector('.copy-text').textContent;
+    var done = function () { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); };
+    var fallback = function () {
+      var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { b.textContent = 'Select the text and copy it'; }
+      document.body.removeChild(t);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }, true);
+})();
+</script>
 
 <!--
 Time: 0:44. Four minutes. Step 4 is not live: open demos/eu261_drafted_fr.le, show the first sentence and run its tests (30 seconds).

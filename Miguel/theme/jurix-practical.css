@@ -123,6 +123,25 @@ section.demo code { background: rgba(255,255,255,0.15); color: #fff; }
 section.demo::after, section.demo footer { color: rgba(255,255,255,0.6); }
 section.demo .small { color: rgba(255,255,255,0.75); }
 
+/* A line that hides a panel with a text to copy (the demo of part 2): hovering the line shows
+   the panel; its button copies the text. The panel is not in the PDF. */
+.copyable { position: relative; display: inline-block; cursor: copy; }
+.copyable .hint { font-size: 18px; color: var(--amber); font-weight: 600; margin-left: 6px; white-space: nowrap; }
+section.demo .copyable .hint { color: #ffd38a; }
+.copyable .more { display: none; position: absolute; left: 0; top: 100%; z-index: 30; width: 1040px;
+                  padding-top: 6px; cursor: auto; }
+.copyable:hover .more { display: block; }
+.copyable .more-head { display: flex; justify-content: space-between; align-items: center; gap: 16px;
+                       background: #fff; color: var(--ink); font-size: 17px; padding: 10px 14px 6px 14px;
+                       border: 1.5px solid var(--amber); border-bottom: none; border-radius: 8px 8px 0 0; }
+.copyable .copy-btn { font: inherit; font-weight: 600; color: #fff; background: var(--navy); border: none;
+                      border-radius: 6px; padding: 5px 16px; cursor: pointer; }
+.copyable .copy-btn:hover { background: var(--amber); }
+section.demo .copyable pre.copy-text { margin: 0; white-space: pre-wrap; font-size: 15px; line-height: 1.4;
+                       background: #fff; color: var(--ink); padding: 6px 14px 12px 14px; user-select: text;
+                       border: 1.5px solid var(--amber); border-top: none; border-radius: 0 0 8px 8px;
+                       box-shadow: 0 6px 18px rgba(0,0,0,.25); max-height: 380px; overflow: auto; }
+
 /* Section dividers */
 section.divider { justify-content: center; background: var(--navy-soft); }
 section.divider h1 { border: none; font-size: 58px; }
