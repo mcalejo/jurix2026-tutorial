@@ -1,6 +1,8 @@
 # Logical English as a Lingua Franca for Representing and Reasoning with Legal and Business Rules
 
-**You probably should use [this link](https://mcalejo.github.io/jurix2026-tutorial/) instead**
+<a href="https://mcalejo.github.io/jurix2026-tutorial/"><img src="qr.svg" alt="QR code linking to https://mcalejo.github.io/jurix2026-tutorial/" width="160"></a>
+
+**You may want to use this link: [https://mcalejo.github.io/jurix2026-tutorial/](https://mcalejo.github.io/jurix2026-tutorial/)**
 
 A 90-minute spotlight tutorial at [JURIX 2026](https://www.irit.fr/jurix2026/), the 39th International Conference on Legal Knowledge and Information Systems.
 
