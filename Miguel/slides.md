@@ -1808,7 +1808,7 @@ If the network or the model is slow: open demos/eu261_drafted.le and show steps 
 
 ---
 
-# The keywords are translated, not only the words
+# Logical English for other languages
 
 <div class="cols twin">
 <div>
@@ -1836,8 +1836,8 @@ wenn die Person an dem Datum im Vereinigten Königreich geboren wurde
 
 - **Six languages**, one engine: English, French, German, Portuguese, Spanish, Italian
 - **New: German**, with German word order (the verb at the end of a *wenn* clause)
-- The first sentence says the language: `Die Zielsprache ist: prolog.`
-- Answers and explanations come in the language of the program, in LE2 and LPS2
+- The first sentence indicates the language: `Die Zielsprache ist: prolog.`
+- Answers and explanations in the language of the program, in LE2 and LPS2
 
 </div>
 </div>
@@ -1854,7 +1854,7 @@ The keywords, the system's templates, the messages and the editor's menus are al
 
 # 3 · Hands-on
 
-Fifteen minutes. We walk around the room: raise a hand
+
 
 <!--
 Time: 0:50. Ends at 1:05. Robert and Miguel walk around. Keep the next slide on the screen during the whole exercise.
