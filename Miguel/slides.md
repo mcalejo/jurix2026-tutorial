@@ -37,6 +37,46 @@ footer: 'Logical English as a Lingua Franca · JURIX 2026 tutorial · Toulouse, 
 })();
 </script>
 
+<script>
+/* The floating navigation panel (Marp's on-screen controller) can be dragged by its dark
+   background, out of the way of what a slide shows. A double click puts it back. The position is
+   kept only while the page is open. */
+(function () {
+  if (new URLSearchParams(location.search).get('view')) return;
+  function setup() {
+    var osc = document.querySelector('.bespoke-marp-parent > .bespoke-marp-osc');
+    if (!osc) return setTimeout(setup, 200);
+    osc.style.cursor = 'move';
+    osc.title = 'Drag to move; double click to put back';
+    var drag = null;
+    osc.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== 0 || ev.target.closest('button')) return;
+      var r = osc.getBoundingClientRect(), p = osc.offsetParent.getBoundingClientRect();
+      drag = { dx: ev.clientX - r.left, dy: ev.clientY - r.top, p: p, w: r.width, h: r.height };
+      osc.setPointerCapture(ev.pointerId);
+      ev.preventDefault(); ev.stopPropagation();
+    });
+    osc.addEventListener('pointermove', function (ev) {
+      if (!drag) return;
+      var x = Math.max(0, Math.min(ev.clientX - drag.dx - drag.p.left, drag.p.width - drag.w));
+      var y = Math.max(0, Math.min(ev.clientY - drag.dy - drag.p.top, drag.p.height - drag.h));
+      osc.style.left = x + 'px'; osc.style.top = y + 'px';
+      osc.style.bottom = 'auto'; osc.style.transform = 'none';
+      ev.stopPropagation();
+    });
+    var end = function (ev) { if (drag) { drag = null; ev.stopPropagation(); } };
+    osc.addEventListener('pointerup', end);
+    osc.addEventListener('pointercancel', end);
+    osc.addEventListener('dblclick', function (ev) {
+      if (ev.target.closest('button')) return;
+      osc.style.left = osc.style.top = osc.style.bottom = osc.style.transform = '';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+  else setup();
+})();
+</script>
+
 # Twenty-one rule systems, one readable language
 ## A tour, writing rules from ordinary language, and hands-on
 
@@ -227,7 +267,7 @@ Public twins (the source licence allows it): LegalRuleML, s(CASP), Blawx, Epilog
 
 <!-- _class: sys tight -->
 
-# LegalRuleML <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/legalruleml" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/examples/normalized/ex5-section29new-normal.lrml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/legalruleml/ex5_section29new/ex5_section29new" target="_blank" rel="noopener" title="Open the twin in the editor: ex5_section29new">Twin ↗</a>
+# LegalRuleML <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/legalruleml" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/examples/normalized/ex5-section29new-normal.lrml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/legalruleml/ex5_section29new/ex5_section29new" target="_blank" rel="noopener" title="Open the twin in the editor: ex5_section29new">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=oPdimQmfE4M" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">1 of 21 · Legal and academic formalisms</span> section 29 of an Australian credit act</div>
 
@@ -300,7 +340,7 @@ The condition "without a credit licence" is not in ps1: it comes from the Overri
 
 <!-- _class: sys -->
 
-# s(CASP) and Prolog <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/scasp" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/SWI-Prolog/sCASP/blob/master/test/all_programs/birds.pl" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/scasp/birds/birds" target="_blank" rel="noopener" title="Open the twin in the editor: birds">Twin ↗</a>
+# s(CASP) and Prolog <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/scasp" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/SWI-Prolog/sCASP/blob/master/test/all_programs/birds.pl" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/scasp/birds/birds" target="_blank" rel="noopener" title="Open the twin in the editor: birds">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=BI6TJf6TVHk" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">2 of 21 · Legal and academic formalisms</span> birds that fly, and birds that do not</div>
 
@@ -360,7 +400,7 @@ Two negations: "not ab(X)" is negation as failure; "-flies" is classical (strong
 
 <!-- _class: sys -->
 
-# Blawx <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/blawx" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/Lexpedite/blawx/blob/3de892f67854292b304c9a55c5e2cd2058d3d418/blawx/static/blawx/examples/bird.yaml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/blawx/bird/bird" target="_blank" rel="noopener" title="Open the twin in the editor: bird">Twin ↗</a>
+# Blawx <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/blawx" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/Lexpedite/blawx/blob/3de892f67854292b304c9a55c5e2cd2058d3d418/blawx/static/blawx/examples/bird.yaml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/blawx/bird/bird" target="_blank" rel="noopener" title="Open the twin in the editor: bird">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=_CdWVsLthhk" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">3 of 21 · Legal and academic formalisms</span> the New Bird Act: sections that defeat each other</div>
 
@@ -437,7 +477,7 @@ A Blawx author draws blocks; the project file keeps the s(CASP) that Blawx gener
 
 <!-- _class: sys -->
 
-# Epilog <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/epilog" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="http://epilog.stanford.edu/homepage/game.php?game=tictactoe" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/epilog/tictactoe/tictactoe.le" target="_blank" rel="noopener" title="Open the twin in the editor: tictactoe">Twin ↗</a>
+# Epilog <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/epilog" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="http://epilog.stanford.edu/homepage/game.php?game=tictactoe" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/epilog/tictactoe/tictactoe.le" target="_blank" rel="noopener" title="Open the twin in the editor: tictactoe">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=hqGWqiyA4So" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">4 of 21 · Legal and academic formalisms</span> a move of tic-tac-toe, as causal laws</div>
 
@@ -496,7 +536,7 @@ Epilog, from Stanford CodeX, keeps facts, rules that derive facts, and operation
 
 <!-- _class: sys -->
 
-# L4 <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/l4" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/smucclaw/l4-ide/blob/5e082cf1ecd9876969293edd8afff0f6577aa56e/doc/courses/foundation/eligibility-rule.l4" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/l4/eligibility_rule/eligibility_rule" target="_blank" rel="noopener" title="Open the twin in the editor: eligibility_rule">Twin ↗</a>
+# L4 <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/l4" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/smucclaw/l4-ide/blob/5e082cf1ecd9876969293edd8afff0f6577aa56e/doc/courses/foundation/eligibility-rule.l4" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/l4/eligibility_rule/eligibility_rule" target="_blank" rel="noopener" title="Open the twin in the editor: eligibility_rule">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=Rb0rHYy1Ys8" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">5 of 21 · Legal and academic formalisms</span> an eligibility rule, from the first tutorial of L4</div>
 
@@ -561,7 +601,7 @@ L4, from Singapore Management University (Legalese), is typed and functional. Ru
 
 <!-- _class: sys -->
 
-# LOMO <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/lomo" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://code.europa.eu/drpm/lomo/-/blob/cfe522d164a6b6a345269bb1e25624f9ccbc6967/data/other/financial-reporting-dir_2013_34-lomo-manual.ttl" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/lomo/other/financial_reporting_dir_2013_34_lomo_manual&amp;query=obligations" target="_blank" rel="noopener" title="Open the twin in the editor: financial_reporting_dir_2013_34_lomo_manual">Twin ↗</a>
+# LOMO <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/lomo" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://code.europa.eu/drpm/lomo/-/blob/cfe522d164a6b6a345269bb1e25624f9ccbc6967/data/other/financial-reporting-dir_2013_34-lomo-manual.ttl" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/lomo/other/financial_reporting_dir_2013_34_lomo_manual&amp;query=obligations" target="_blank" rel="noopener" title="Open the twin in the editor: financial_reporting_dir_2013_34_lomo_manual">Twin ↗</a> <a class="doc src" href="https://youtu.be/7vOGJLsDIlQ" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">6 of 21 · Legal and academic formalisms</span> who must transpose the EU Accounting Directive, and by when</div>
 
@@ -631,7 +671,7 @@ LOMO, new (26 November): the Legal Obligation Metadata Ontology of the European 
 
 <!-- _class: sys -->
 
-# Axiom RuleSpec <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/rulespec" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/TheAxiomFoundation/rulespec-us/blob/f468c8daeb3c0e7184b85be7fb97585475d74a1b/us/policies/usda/snap/fy-2024-cola/maximum-allotments.yaml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/rulespec/snap/us_policies_usda_snap_fy_2024_cola_maximum_allotments" target="_blank" rel="noopener" title="Open the twin in the editor: snap fy_2024 maximum_allotments">Twin ↗</a>
+# Axiom RuleSpec <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/rulespec" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/TheAxiomFoundation/rulespec-us/blob/f468c8daeb3c0e7184b85be7fb97585475d74a1b/us/policies/usda/snap/fy-2024-cola/maximum-allotments.yaml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/rulespec/snap/us_policies_usda_snap_fy_2024_cola_maximum_allotments" target="_blank" rel="noopener" title="Open the twin in the editor: snap fy_2024 maximum_allotments">Twin ↗</a> <a class="doc src" href="https://youtu.be/lEL4jQ1CThE" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">7 of 21 · Rules as Code</span> the maximum allotment of the US food stamps (SNAP)</div>
 
@@ -701,7 +741,7 @@ Every value has dated versions (effective_from) and a source; the twin keeps the
 
 <!-- _class: sys -->
 
-# PolicyEngine and OpenFisca <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/openfisca" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/openfisca/country-template/blob/9877d0f514c13a616333bbbbd9e7e2886807e985/openfisca_country_template/variables/taxes.py" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/catala/prestations_familiales/prestations_familiales" target="_blank" rel="noopener" title="A related public example: the Catala twin of the French family benefits (the twins of OpenFisca and PolicyEngine are private)">Related example ↗</a>
+# PolicyEngine and OpenFisca <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/openfisca" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/openfisca/country-template/blob/9877d0f514c13a616333bbbbd9e7e2886807e985/openfisca_country_template/variables/taxes.py" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/catala/prestations_familiales/prestations_familiales" target="_blank" rel="noopener" title="A related public example: the Catala twin of the French family benefits (the twins of OpenFisca and PolicyEngine are private)">Related example ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=WgYGTqR1GJE" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">8 of 21 · Rules as Code</span> income tax in the country template</div>
 
@@ -768,7 +808,7 @@ The parameter taxes.income_tax_rate becomes dated rules elsewhere in the twin. E
 
 <!-- _class: sys tight -->
 
-# Catala <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/catala" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/CatalaLang/catala-examples/blob/e67e42414c8bcd2dca450a6a21c94db593fc909b/us_tax_code/section_132.catala_en" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/catala/section_132/section_132" target="_blank" rel="noopener" title="Open the twin in the editor: section_132">Twin ↗</a>
+# Catala <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/catala" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/CatalaLang/catala-examples/blob/e67e42414c8bcd2dca450a6a21c94db593fc909b/us_tax_code/section_132.catala_en" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/catala/section_132/section_132" target="_blank" rel="noopener" title="Open the twin in the editor: section_132">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=GEm6ybIKyWM" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">9 of 21 · Rules as Code</span> US tax code §132, the employee discount</div>
 
@@ -844,7 +884,7 @@ Catala twins also exist in Français Logique (the SMIC example of the gallery). 
 
 <!-- _class: sys -->
 
-# RUML <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/ruml" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/Law-as-Code-Institute/ruml/blob/d2ac818f6ed87c2bcf5b69430adf2efa8ba3c6a4/spec/en/04-capabilities/4-14-ruml-expression.examples/haertefall.ruml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/ruml/spec/4_14_haertefall/4_14_haertefall" target="_blank" rel="noopener" title="Open the twin in the editor: 4_14_haertefall">Twin ↗</a>
+# RUML <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/ruml" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/Law-as-Code-Institute/ruml/blob/d2ac818f6ed87c2bcf5b69430adf2efa8ba3c6a4/spec/en/04-capabilities/4-14-ruml-expression.examples/haertefall.ruml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/ruml/spec/4_14_haertefall/4_14_haertefall" target="_blank" rel="noopener" title="Open the twin in the editor: 4_14_haertefall">Twin ↗</a> <a class="doc src" href="https://youtu.be/3pDlUJKa1jI" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">10 of 21 · Rules as Code</span> a hardship rulemap of German law</div>
 
@@ -919,7 +959,7 @@ RUML, new (24 November): the Rulemapping Logic Format of Law as Code Institut, B
 
 <!-- _class: sys -->
 
-# Drools <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/drools" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/LogicalContractsOrg/lps2/blob/main/examples/migration/drools/insurance/sources/insurance.drl" target="_blank" rel="noopener" title="Where the original comes from (written by us after the system&#x27;s own examples)">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/drools/insurance/insurance.le" target="_blank" rel="noopener" title="Open the twin in the editor: insurance">Twin ↗</a>
+# Drools <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/drools" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/LogicalContractsOrg/lps2/blob/main/examples/migration/drools/insurance/sources/insurance.drl" target="_blank" rel="noopener" title="Where the original comes from (written by us after the system&#x27;s own examples)">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/drools/insurance/insurance.le" target="_blank" rel="noopener" title="Open the twin in the editor: insurance">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=sdb3BJdb5jE" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">11 of 21 · Decision management</span> young drivers are high risk</div>
 
@@ -976,7 +1016,7 @@ Drools changes a working memory. The twin changes the world: insert is an event,
 
 <!-- _class: sys -->
 
-# DMN <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/dmn" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/dmn-tck/tck/blob/1e349176e5ae689d924a2a2c7a8df25c220d8b07/TestCases/compliance-level-2/0112-ruleOrder-hitpolicy-singleinoutcol/0112-ruleOrder-hitpolicy-singleinoutcol.dmn" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/dmn/tck/0112_ruleorder_hitpolicy_singleinoutcol/0112_ruleorder_hitpolicy_singleinoutcol" target="_blank" rel="noopener" title="Open the twin in the editor: 0112_ruleorder_hitpolicy_singleinoutcol">Twin ↗</a>
+# DMN <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/dmn" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/dmn-tck/tck/blob/1e349176e5ae689d924a2a2c7a8df25c220d8b07/TestCases/compliance-level-2/0112-ruleOrder-hitpolicy-singleinoutcol/0112-ruleOrder-hitpolicy-singleinoutcol.dmn" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/dmn/tck/0112_ruleorder_hitpolicy_singleinoutcol/0112_ruleorder_hitpolicy_singleinoutcol" target="_blank" rel="noopener" title="Open the twin in the editor: 0112_ruleorder_hitpolicy_singleinoutcol">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=CiCwgb599Tk" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">12 of 21 · Decision management</span> a decision table with the RULE ORDER hit policy</div>
 
@@ -1044,7 +1084,7 @@ A decision table stays a table in LE, with its hit policy ("with all matches" fo
 
 <!-- _class: sys -->
 
-# Oracle Intelligent Advisor <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/oia" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/NixonS24/Oracle-Policy-Modeling/blob/e61728248bbcddd4d10a3b63ce2b13aa3d587453/IT_Law_Assignment_Final_Submission/GST_AT_SETTLEMENT/Rules/System/Purchaser_Liability.docx" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=domains/tax/gst" target="_blank" rel="noopener" title="A related public example: who must register for the Australian GST, written in Logical English (not a twin; the OIA twins are private)">Related example ↗</a>
+# Oracle Intelligent Advisor <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/oia" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/NixonS24/Oracle-Policy-Modeling/blob/e61728248bbcddd4d10a3b63ce2b13aa3d587453/IT_Law_Assignment_Final_Submission/GST_AT_SETTLEMENT/Rules/System/Purchaser_Liability.docx" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=domains/tax/gst" target="_blank" rel="noopener" title="A related public example: who must register for the Australian GST, written in Logical English (not a twin; the OIA twins are private)">Related example ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=i4qEYqAnvUs" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">13 of 21 · Decision management</span> GST at the settlement of an Australian home sale</div>
 
@@ -1109,7 +1149,7 @@ OIA rules are written in Word in the words of the policy; the Word levels become
 
 <!-- _class: sys -->
 
-# Excel workbooks <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/spreadsheets" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://www.cms.gov/files/document/2025-mlr-calculator.xlsm" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/spreadsheet/cms_mlr_preliminary/cms_mlr_preliminary" target="_blank" rel="noopener" title="Open the twin in the editor: the preliminary MLR of the CMS workbook (the full twin, cms_mlr, takes minutes to load)">Twin ↗</a>
+# Excel workbooks <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/spreadsheets" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://www.cms.gov/files/document/2025-mlr-calculator.xlsm" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/spreadsheet/cms_mlr_preliminary/cms_mlr_preliminary" target="_blank" rel="noopener" title="Open the twin in the editor: the preliminary MLR of the CMS workbook (the full twin, cms_mlr, takes minutes to load)">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=cVKjigqVvlo" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">14 of 21 · Decision management</span> the US Medical Loss Ratio rebate calculator</div>
 
@@ -1171,7 +1211,7 @@ The Twin link opens cms_mlr_preliminary: the same workbook, translated only as f
 
 <!-- _class: sys -->
 
-# Socotra <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/socotra" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/socotra/product-library/blob/df4a7f851ac6e3a79ecf6b2c007d75bd6c22c9e8/Homeowners/policy/exposures/liability/perils/liability.premium.liquid" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/oipa/termlife_premium_payment/termlife_premium_payment" target="_blank" rel="noopener" title="A related public example: OIPA termlife_premium_payment (related) (this twin is private)">Related example ↗</a>
+# Socotra <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/socotra" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/socotra/product-library/blob/df4a7f851ac6e3a79ecf6b2c007d75bd6c22c9e8/Homeowners/policy/exposures/liability/perils/liability.premium.liquid" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/oipa/termlife_premium_payment/termlife_premium_payment" target="_blank" rel="noopener" title="A related public example: OIPA termlife_premium_payment (related) (this twin is private)">Related example ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=bNIW68EFP2c" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">15 of 21 · Industry, finance, compliance</span> the liability premium of a homeowners policy</div>
 
@@ -1245,7 +1285,7 @@ The provenance headers (the script and its lines) are left out here. The conditi
 
 <!-- _class: sys -->
 
-# Oracle Insurance Policy Administration <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/oipa" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/migration/oipa/termlife_grace_check/sources/GraceCheck/Transaction.xml" target="_blank" rel="noopener" title="Where the original comes from (written by us after the system&#x27;s own examples)">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/oipa/termlife_grace_check/termlife_grace_check" target="_blank" rel="noopener" title="Open the twin in the editor: termlife_grace_check">Twin ↗</a>
+# Oracle Insurance Policy Administration <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/oipa" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/examples/migration/oipa/termlife_grace_check/sources/GraceCheck/Transaction.xml" target="_blank" rel="noopener" title="Where the original comes from (written by us after the system&#x27;s own examples)">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/oipa/termlife_grace_check/termlife_grace_check" target="_blank" rel="noopener" title="Open the twin in the editor: termlife_grace_check">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=IFxy2gi_BjU" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">16 of 21 · Industry, finance, compliance</span> the grace-period check of a term life policy</div>
 
@@ -1436,7 +1476,7 @@ Ponens policies are temporal formulas over the trace of an agent's session: G = 
 
 <!-- _class: sys -->
 
-# Solidity <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/solidity" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/circlefin/stablecoin-evm/blob/fc85788bc7c23cefe3df1a757133048bfddadeaa/contracts/v1/FiatTokenV1.sol#L150-L156" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/solidity/fiat_token/fiat_token.le" target="_blank" rel="noopener" title="Open the twin in the editor: fiat_token">Twin ↗</a>
+# Solidity <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/solidity" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/circlefin/stablecoin-evm/blob/fc85788bc7c23cefe3df1a757133048bfddadeaa/contracts/v1/FiatTokenV1.sol#L150-L156" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/solidity/fiat_token/fiat_token.le" target="_blank" rel="noopener" title="Open the twin in the editor: fiat_token">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=xksKg0QvW6Y" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">19 of 21 · Ledgers and contracts</span> removing a minter from the USD Coin contract</div>
 
@@ -1504,7 +1544,7 @@ A revert becomes a constraint (it must not be true that…); each write becomes 
 
 <!-- _class: sys -->
 
-# Daml <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/daml" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/digital-asset/daml/blob/release/3.5.x/sdk/docs/source/sdk/tutorials/smart-contracts/daml/daml-intro-choices/daml/SimpleIou.daml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/daml/simple_iou/simple_iou.le" target="_blank" rel="noopener" title="Open the twin in the editor: simple_iou">Twin ↗</a>
+# Daml <a class="doc" href="https://lps2.logicalcontracts.com/docs/user/integrations/daml" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/digital-asset/daml/blob/release/3.5.x/sdk/docs/source/sdk/tutorials/smart-contracts/daml/daml-intro-choices/daml/SimpleIou.daml" target="_blank" rel="noopener" title="Where the original comes from">Source ↗</a> <a class="doc src" href="https://lps2.logicalcontracts.com/ide?example=migration/daml/simple_iou/simple_iou.le" target="_blank" rel="noopener" title="Open the twin in the editor: simple_iou">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=9Svirhcghb4" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">20 of 21 · Ledgers and contracts</span> an IOU that its owner can transfer</div>
 
@@ -1583,7 +1623,7 @@ signatory, observer, controller: who signs, who sees, who may act. The controlle
 
 <!-- _class: sys -->
 
-# Bitcoin Miniscript <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/miniscript" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/wizardsardine/liana#about" target="_blank" rel="noopener" title="The wallet the policy describes (its README)">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/miniscript/liana_inheritance/liana_inheritance" target="_blank" rel="noopener" title="Open the twin in the editor: liana_inheritance">Twin ↗</a>
+# Bitcoin Miniscript <a class="doc" href="https://le2.logicalcontracts.com/docs/user/integrations/miniscript" target="_blank" rel="noopener">Documentation ↗</a> <a class="doc src" href="https://github.com/wizardsardine/liana#about" target="_blank" rel="noopener" title="The wallet the policy describes (its README)">Source ↗</a> <a class="doc src" href="https://le2.logicalcontracts.com/editor/index.html?example=migration/miniscript/liana_inheritance/liana_inheritance" target="_blank" rel="noopener" title="Open the twin in the editor: liana_inheritance">Twin ↗</a> <a class="doc src" href="https://www.youtube.com/watch?v=04Vbk13G7K4" target="_blank" rel="noopener" title="The video about this system, on YouTube">Video ↗</a>
 
 <div class="sub"><span class="fam">21 of 21 · Ledgers and contracts</span> an inheritance wallet (Liana)</div>
 
